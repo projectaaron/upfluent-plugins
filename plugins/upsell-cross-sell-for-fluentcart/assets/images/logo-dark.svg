@@ -1,0 +1,8 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Upsell &amp; Cross-Sell">
+  <rect width="48" height="48" rx="10" fill="#EEE9FF"/>
+  <path d="M14 30.5L21 23.5L26 28.5L34 20.5" stroke="#5A3FF0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.5 20.5H34V26" stroke="#5A3FF0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="16" r="2.4" fill="#8B78F0"/>
+  <circle cx="22" cy="16" r="2.4" fill="#8B78F0"/>
+  <circle cx="29" cy="16" r="2.4" fill="#8B78F0"/>
+</svg>

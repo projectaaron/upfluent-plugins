@@ -12,6 +12,7 @@ Every plugin is free, with all its features. Each one lives in its own folder un
 | [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.0 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Recent Posts SmartCodes for FluentCRM](#recent-posts-smartcodes-for-fluentcrm) | 2.0.0 | Insert your latest WordPress blog posts into FluentCRM emails, filtered by category, with one SmartCode. |
 | [Shopify to FluentCart Migrator](#shopify-to-fluentcart-migrator) | 1.0.0 | Move your Shopify products into FluentCart: export the CSV, upload it, review the list, publish. Free. |
+| [Upsell & Cross-Sell for FluentCart](#upsell--cross-sell-for-fluentcart) | 2.0.0 | Upsells, cross-sells and frequently bought together bundles for FluentCart (Fluent Cart), plus volume discounts, add-ons and post-purchase offers. |
 
 ### Custom Meta Fields for FluentCart
 
@@ -48,6 +49,7 @@ Order Sync for ShipFusion and FluentCart connects your FluentCart store to your 
 | License | GPLv2 or later |
 
 - Download: [Releases](../../releases?q=order-sync-for-shipfusion-and-fluentcart&expanded=true) (zip `order-sync-for-shipfusion-and-fluentcart.zip`)
+- Product page: <https://upfluent.io/order-sync-for-shipfusion-and-fluentcart/>
 - Documentation: [plugins/order-sync-for-shipfusion-and-fluentcart/README.md](plugins/order-sync-for-shipfusion-and-fluentcart/README.md)
 - Changelog and FAQ: [plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt](plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt)
 - Source: [plugins/order-sync-for-shipfusion-and-fluentcart/](plugins/order-sync-for-shipfusion-and-fluentcart/)
@@ -101,6 +103,35 @@ Shopify to FluentCart Migrator brings your Shopify catalog into FluentCart in th
 What's new in 1.0.0:
 
 * First release. Tested with FluentCart 1.6.6 and 1.7.0 on WordPress 7.1.
+
+### Upsell & Cross-Sell for FluentCart
+
+Upsell & Cross-Sell for FluentCart turns one-item orders into bigger ones. It adds offers to [FluentCart](https://fluentcart.com/?by=272) (also written Fluent Cart) stores: frequently bought together bundles, cross-sells, product add-ons, volume discounts and post-purchase offers. Pick the products that show an offer and the products it suggests, set a discount, and the offer appears on those product pages through FluentCart's own hooks. No template editing, no page builder. Every feature is free.
+
+| | |
+|---|---|
+| Version | 2.0.0 |
+| Requires | FluentCart (active) |
+| WordPress | 6.5 or later (tested up to 7.1) |
+| PHP | 7.4 or later |
+| License | GPLv2 or later |
+
+- Download: [Releases](../../releases?q=upsell-cross-sell-for-fluentcart&expanded=true) (zip `upsell-cross-sell-for-fluentcart.zip`)
+- Changelog and FAQ: [plugins/upsell-cross-sell-for-fluentcart/readme.txt](plugins/upsell-cross-sell-for-fluentcart/readme.txt)
+- Source: [plugins/upsell-cross-sell-for-fluentcart/](plugins/upsell-cross-sell-for-fluentcart/)
+
+What's new in 2.0.0:
+
+* New name for the plugin folder and slug: `upsell-cross-sell-for-fluentcart` (it was `fluentcart-upsell`), ready for WordPress.org. Offers, settings and statistics stay as they are.
+* Switching from the old copy: install and activate this version, then deactivate the old "fluentcart-upsell" copy (this version waits, with a notice, until you do). Delete the old copy from the Plugins screen only after this one is active; while the new folder is installed, the old copy's uninstall keeps your offers and statistics.
+* Needs WordPress 6.5 or newer. FluentCart is listed as a required plugin.
+* The shortcode is now `[upfluent_ups_offers]`. `[fluentcart_upsell]` keeps working, and a page with either shortcode no longer shows the raw tag when FluentCart is switched off.
+* The "FluentCart is missing" notice is shown to administrators only and can be translated.
+* Default offer titles and button texts follow the site language: a title or button text left blank shows the default in the shopper's language. Texts already saved stay as they are.
+* An Offers link on the plugin's row in the Plugins screen.
+* The once-per-hour impression count keys on a salted hash of the visitor's IP address.
+* Developers: the template filter is now `upfluent_ups_widget_template`; `fcu_widget_template` still runs after it.
+* If your theme loads its own copies of the offer templates, replace them with copies of the 2.0.0 templates: copies made from older templates stop the page from loading.
 
 ## Installing
 

@@ -1,0 +1,1582 @@
+/*
+ * Upsell & Cross-Sell for FluentCart - Admin Styles
+ *
+ * The page looks like the rest of FluentCart's admin. FluentCart's own admin
+ * stylesheet and top bar are loaded on this screen (Admin::enqueue_assets()),
+ * and every colour below resolves through FluentCart's design tokens
+ * (--fct-surface, --fct-text, … and --body-bg, defined on :root by its
+ * admin style.css, with dark values under .fluent_theme_dark; FluentCart
+ * 2.3.3). The fallbacks are FluentCart's own light values, and sizes, radii
+ * and the button colour were measured on its Coupons and Store Settings
+ * screens, so the page holds together where the stylesheet is missing.
+ *
+ * NOTE: the skin/layout chip miniatures and the preview stage deliberately
+ * keep literal colours. Those pixels DEPICT the storefront widget, so they
+ * must not follow the admin theme. The preview widget itself is styled by
+ * frontend.css (enqueued on this screen), never restated here.
+ */
+
+.fcu-wrap {
+    /* Three surfaces, and they are NOT interchangeable:
+         bg          the page canvas, behind everything
+         surface     a card sitting on the canvas
+         surface-alt a tinted area INSIDE a card (table head, row hover, chips) */
+    --fcu-adm-bg:            var(--body-bg, #f3f5fa);
+    --fcu-adm-surface:       var(--fct-surface, #ffffff);
+    --fcu-adm-surface-alt:   var(--fct-surface-subtle, #f5f6f7);
+    --fcu-adm-surface-hover: #f0f2f5;
+    --fcu-adm-border:        var(--fct-border, #eaecf0);
+    --fcu-adm-border-soft:   var(--fct-border, #eaecf0);
+    /* Form controls: FluentCart draws them with a darker line than cards. */
+    --fcu-adm-input-border:  #d6dae1;
+    --fcu-adm-border-strong: #c3c7ce;
+    --fcu-adm-text:          var(--fct-text, #2f3448);
+    --fcu-adm-text-soft:     var(--fct-text-muted, #565865);
+    --fcu-adm-text-muted:    #696c79;
+    /* FluentCart's primary button and selected state. */
+    --fcu-adm-accent:        #253241;
+    --fcu-adm-accent-hover:  #34465a;
+    --fcu-adm-accent-soft:   #eaecf0;
+    --fcu-adm-radius:        var(--fct-radius, 8px);
+    --fcu-adm-shadow:        none;
+
+    --fcu-adm-danger:        #dc2626;
+    --fcu-adm-danger-ink:    #b91c1c;
+    --fcu-adm-danger-soft:   #fef2f2;
+    --fcu-adm-danger-border: #fca5a5;
+    --fcu-adm-success:       #22c55e;
+    --fcu-adm-success-soft:  #dcfce7;
+    --fcu-adm-success-ink:   #166534;
+    --fcu-adm-warning:       #faa619;
+    --fcu-adm-warning-soft:  #fef3c7;
+    --fcu-adm-warning-ink:   #92400e;
+}
+
+/* FluentCart's theme toggle puts .fluent_theme_dark on <html>; the FluentHub
+ * portal puts it on <body>. The --fct-* tokens follow it by themselves; the
+ * values FluentCart publishes no token for are restated here. */
+.fluent_theme_dark .fcu-wrap {
+    --fcu-adm-surface-hover: #22303f;
+    --fcu-adm-input-border:  #2c3c4e;
+    --fcu-adm-border-strong: #44546a;
+    --fcu-adm-text-muted:    #8c96a5;
+    --fcu-adm-danger:        #f87171;
+    --fcu-adm-accent:        #c1c7d1;
+    --fcu-adm-accent-hover:  #f5f6f7;
+    --fcu-adm-accent-soft:   #253241;
+    --fcu-adm-danger-soft:   #3a1d1d;
+    --fcu-adm-danger-ink:    #fca5a5;
+    --fcu-adm-danger-border: #7f3535;
+    --fcu-adm-success-soft:  #16301f;
+    --fcu-adm-success-ink:   #7ee2a8;
+    --fcu-adm-warning-soft:  #3a2c12;
+    --fcu-adm-warning-ink:   #fcd38a;
+}
+
+.fcu-wrap {
+    max-width: 1250px;
+    margin: 24px auto;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    /* The list and the editor lay themselves out by the width this page
+       really has (it varies with the WordPress menu, folded or not, and the
+       FluentHub portal), not by the window's: see the @container rules. */
+    container-type: inline-size;
+    container-name: fcu-page;
+}
+
+/* Editor tabs: FluentCart's fluid tabs (.fct-fluid-tab), a tinted track with
+   the selected item raised on it. */
+.fcu-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    background: var(--fcu-adm-surface-alt);
+    border-radius: var(--fcu-adm-radius);
+}
+
+.fcu-tabs button {
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fcu-adm-text-muted);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.fcu-tabs button:hover {
+    color: var(--fcu-adm-text);
+}
+
+.fcu-tabs button.active {
+    background: var(--fcu-adm-surface);
+    color: var(--fcu-adm-text);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+
+/* Header */
+.fcu-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.fcu-header h1 > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.fcu-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-back {
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--fcu-adm-text);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.fcu-back:hover {
+    background: var(--fcu-adm-surface-hover);
+}
+
+.fcu-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.fcu-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fcu-btn--danger {
+    color: var(--fcu-adm-danger) !important;
+    border-color: var(--fcu-adm-danger-border) !important;
+}
+
+.fcu-btn--danger:hover {
+    background: var(--fcu-adm-danger-soft) !important;
+}
+
+/* Badges - matches FluentCart badge component */
+.fcu-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.fcu-badge--published {
+    background: var(--fcu-adm-success-soft);
+    color: var(--fcu-adm-success-ink);
+}
+
+.fcu-badge--draft {
+    background: var(--fcu-adm-surface-hover);
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-badge--warning {
+    background: var(--fcu-adm-warning-soft);
+    color: var(--fcu-adm-warning-ink);
+}
+
+/* Loading / Notification */
+.fcu-loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-notification.is-visible {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.fcu-save-bar .fcu-notification.is-visible {
+    margin: 10px 0 0;
+}
+
+.fcu-notification__close {
+    background: none;
+    border: 0;
+    padding: 0 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fcu-notification--success.is-visible {
+    background: var(--fcu-adm-success-soft);
+    color: var(--fcu-adm-success-ink);
+}
+
+.fcu-notification--error.is-visible {
+    background: var(--fcu-adm-danger-soft);
+    color: var(--fcu-adm-danger-ink);
+}
+
+/* Stats row - card style matching FluentCart's fct-card */
+.fcu-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fcu-stat-card {
+    background: var(--fcu-adm-surface);
+    border-radius: var(--fcu-adm-radius);
+    padding: 20px;
+}
+
+.fcu-stat-label {
+    font-size: 13px;
+    color: var(--fcu-adm-text-soft);
+    font-weight: 500;
+}
+
+.fcu-stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--fcu-adm-text);
+    margin: 4px 0;
+}
+
+.fcu-stat-period {
+    font-size: 12px;
+    color: var(--fcu-adm-text-muted);
+}
+
+/* Table - matches FluentCart's fct-table-border */
+/* These tables no longer carry WordPress's `widefat` class. It hard-codes a
+   light background and near-black cell text, which agreed with our light
+   theme by luck and fought the dark one — so the table is styled entirely
+   here now, including the width and spacing widefat used to supply. */
+.fcu-table-wrap {
+    /* When the table cannot fit, it scrolls here; the page never does. */
+    overflow-x: auto;
+    background: var(--fcu-adm-surface);
+    border-radius: var(--fcu-adm-radius);
+}
+
+.fcu-table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    background: var(--fcu-adm-surface);
+    color: var(--fcu-adm-text);
+    border-radius: var(--fcu-adm-radius);
+    overflow: hidden;
+}
+
+/* Type and placement under the offer name: shown only where their own
+   columns are folded away (below). */
+.fcu-row-meta {
+    display: none;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-col-name .fcu-badge {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.fcu-table th,
+.fcu-table td {
+    text-align: start;
+    background: transparent;
+}
+
+.fcu-table thead th {
+    background: var(--fcu-adm-surface-alt);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--fcu-adm-text-soft);
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--fcu-adm-border);
+}
+
+.fcu-table-row {
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.fcu-table-row:hover {
+    background: var(--fcu-adm-surface-alt);
+}
+
+/* The offer name opens the offer, so keyboard users can reach it; the whole
+   row stays clickable for the mouse. */
+.fcu-wrap .fcu-row-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.fcu-wrap .fcu-row-link:hover,
+.fcu-wrap .fcu-row-link:focus-visible {
+    text-decoration: underline;
+}
+
+.fcu-table-row td {
+    padding: 14px 16px;
+    border-top: 1px solid var(--fcu-adm-border);
+    font-size: 14px;
+    vertical-align: middle;
+    color: var(--fcu-adm-text);
+}
+
+/* First run: what an offer is, and one card per type that opens the editor. */
+.fcu-empty-state {
+    padding: 32px;
+    background: var(--fcu-adm-surface);
+    border-radius: var(--fcu-adm-radius);
+}
+
+.fcu-wrap .fcu-empty-state h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-wrap .fcu-empty-state p {
+    max-width: 640px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-type-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.fcu-type-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--fcu-adm-surface-alt);
+    border: 1px solid var(--fcu-adm-border);
+    border-radius: var(--fcu-adm-radius);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.fcu-type-card:hover {
+    border-color: var(--fcu-adm-accent);
+}
+
+.fcu-type-card:focus-visible {
+    outline: 2px solid var(--fcu-adm-accent);
+    outline-offset: 2px;
+}
+
+.fcu-type-card__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-type-card__desc {
+    font-size: 13px;
+    color: var(--fcu-adm-text-soft);
+}
+
+/* The list could not be loaded: says so, with a retry. */
+.fcu-load-error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: var(--fcu-adm-surface);
+    border-radius: var(--fcu-adm-radius);
+}
+
+.fcu-wrap .fcu-load-error p {
+    margin: 0;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-table .fcu-col-num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.fcu-col-trigger {
+    max-width: 220px;
+}
+
+.fcu-col-trigger span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fcu-table .fcu-col-shortcode {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.fcu-shortcode {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--fcu-adm-text-soft);
+    background: var(--fcu-adm-surface-hover);
+    border: 0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.fcu-shortcode code {
+    background: none;
+    padding: 0;
+    font-size: 11px;
+}
+
+.fcu-shortcode:hover {
+    background: var(--fcu-adm-border);
+}
+
+/* The ten columns need the page at its full width. In anything narrower the
+   type and placement go under the name... */
+@container fcu-page (max-width: 1249px) {
+    .fcu-table .fcu-col-fold {
+        display: none;
+    }
+
+    .fcu-row-meta {
+        display: block;
+    }
+
+    .fcu-table thead th,
+    .fcu-table-row td {
+        padding-inline: 10px;
+    }
+}
+
+/* ...and narrower still, the shortcode column goes too (the editor has the
+   shortcode and its Copy button). Below that the table scrolls in its box. */
+@container fcu-page (max-width: 1040px) {
+    .fcu-table .fcu-col-shortcode {
+        display: none;
+    }
+
+    .fcu-col-trigger {
+        max-width: 160px;
+    }
+}
+
+/* Editor layout - matches FluentCart's fct-card */
+.fcu-editor {
+    display: flex;
+    gap: 24px;
+}
+
+.fcu-editor-sidebar {
+    flex: 1 1 600px;
+    min-width: 0;
+    max-width: 600px;
+    background: var(--fcu-adm-surface);
+    border-radius: var(--fcu-adm-radius);
+    padding: 0;
+}
+
+/* An offer the upgrade retired: why, at the top of the form. */
+.fcu-retired-note {
+    margin: 16px 20px 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--fcu-adm-warning-soft);
+    color: var(--fcu-adm-warning-ink);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.fcu-retired-note strong {
+    display: block;
+    color: inherit;
+}
+
+/* Editor tabs sit in the card's header row. */
+.fcu-editor-sidebar > .fcu-tabs {
+    margin: 16px 20px 0;
+}
+
+/* Tab panel */
+.fcu-tab-panel {
+    padding: 20px;
+}
+
+.fcu-field-group {
+    margin-bottom: 20px;
+}
+
+.fcu-wrap .fcu-field-group h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-field-group label:not(.fcu-radio):not(.fcu-checkbox) {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fcu-adm-text);
+    margin-bottom: 6px;
+}
+
+.fcu-field-group .regular-text {
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 14px;
+}
+
+.fcu-field-group select.regular-text {
+    width: 100%;
+}
+
+.fcu-field-group .description {
+    font-size: 12px;
+    color: var(--fcu-adm-text-soft);
+    margin-top: 4px;
+}
+
+.fcu-wrap .fcu-label-spaced {
+    margin-top: 12px;
+}
+
+.fcu-wrap .fcu-indent {
+    margin: 6px 0 0;
+    margin-inline-start: 24px;
+}
+
+/* Design tab: collapsible field groups (native <details>). */
+.fcu-design-section {
+    border: 1px solid var(--fcu-adm-border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 0 14px;
+}
+
+.fcu-design-section > summary {
+    cursor: pointer;
+    padding: 11px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-design-section[open] {
+    padding-bottom: 14px;
+}
+
+.fcu-design-section[open] > summary {
+    margin-bottom: 4px;
+}
+
+/* The one-line description under an offer type radio. */
+.fcu-wrap .fcu-choice-desc {
+    margin: -4px 0 6px;
+    margin-inline-start: 24px;
+}
+
+/* What stops the offer from being saved, under the field (admin.js fieldError()). */
+.fcu-wrap .fcu-field-error {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fcu-adm-danger-ink);
+}
+
+.fcu-wrap input[aria-invalid="true"] {
+    border-color: var(--fcu-adm-danger);
+}
+
+/* A product the storefront leaves out (picker rows and chips). */
+.fcu-flag {
+    flex-shrink: 0;
+    padding: 1px 8px;
+    border-radius: 20px;
+    background: var(--fcu-adm-warning-soft);
+    color: var(--fcu-adm-warning-ink);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fcu-offer-product-row .fcu-flag {
+    margin-inline-start: auto;
+    margin-inline-end: 8px;
+}
+
+/* Radio / Checkbox */
+.fcu-radio,
+.fcu-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--fcu-adm-text);
+}
+
+/* Product picker (dropdown: search on top + scrollable product list) */
+.fcu-picker {
+    position: relative;
+    max-width: 420px;
+}
+
+.fcu-picker__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--fcu-adm-surface);
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: var(--fcu-adm-radius);
+    font-size: 13px;
+    color: var(--fcu-adm-text);
+    cursor: pointer;
+    text-align: start;
+}
+
+.fcu-picker__toggle:hover {
+    border-color: var(--fcu-adm-text-muted);
+}
+
+.fcu-picker__caret {
+    color: var(--fcu-adm-text-soft);
+    transition: transform 0.15s ease;
+}
+
+.fcu-picker__caret.open {
+    transform: rotate(180deg);
+}
+
+.fcu-picker__panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline: 0;
+    background: var(--fcu-adm-surface);
+    border: 1px solid var(--fcu-adm-border);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.fcu-picker__search {
+    padding: 8px;
+    border-bottom: 1px solid var(--fcu-adm-border-soft);
+    background: var(--fcu-adm-surface-alt);
+}
+
+.fcu-picker__search input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.fcu-picker__list {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.fcu-picker__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 9px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--fcu-adm-border-soft);
+    border-radius: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fcu-adm-text);
+    text-align: start;
+    cursor: pointer;
+}
+
+.fcu-picker__item:last-child {
+    border-bottom: none;
+}
+
+.fcu-picker__item:hover,
+.fcu-picker__item:focus {
+    background: var(--fcu-adm-surface-alt);
+}
+
+.fcu-picker__item:focus-visible {
+    outline: 2px solid var(--fcu-adm-accent);
+    outline-offset: -2px;
+}
+
+.fcu-picker__toggle:focus-visible,
+.fcu-tag-remove:focus-visible {
+    outline: 2px solid var(--fcu-adm-accent);
+    outline-offset: 2px;
+}
+
+.fcu-picker__item.is-selected,
+.fcu-picker__item.is-selected:hover,
+.fcu-picker__item.is-selected:focus {
+    background: var(--fcu-adm-accent-soft);
+}
+
+.fcu-picker__check {
+    width: 16px;
+    flex-shrink: 0;
+    color: var(--fcu-adm-accent);
+    font-weight: 700;
+}
+
+.fcu-picker__title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fcu-picker__price {
+    color: var(--fcu-adm-text-soft);
+    flex-shrink: 0;
+}
+
+.fcu-picker__empty {
+    padding: 14px 12px;
+    font-size: 13px;
+    color: var(--fcu-adm-text-soft);
+    text-align: center;
+}
+
+/* Selected items */
+.fcu-selected-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.fcu-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--fcu-adm-surface-hover);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-tag-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--fcu-adm-text-soft);
+    padding: 0 2px;
+}
+
+.fcu-tag-remove:hover {
+    color: var(--fcu-adm-danger);
+}
+
+/* Offer products list */
+.fcu-offer-products-list {
+    margin-top: 8px;
+}
+
+.fcu-offer-product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--fcu-adm-surface-alt);
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--fcu-adm-text);
+}
+
+/* Shortcode box */
+.fcu-shortcode-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fcu-adm-surface-alt);
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--fcu-adm-border);
+}
+
+.fcu-shortcode-box code {
+    flex: 1;
+    font-size: 12px;
+    color: var(--fcu-adm-text-soft);
+    word-break: break-all;
+}
+
+/* Save bar: sticks to the bottom of the window, so Save and its notice are
+   always in reach however long the tab. */
+.fcu-save-bar {
+    position: sticky;
+    bottom: 0;
+    padding: 16px 20px;
+    border-top: 1px solid var(--fcu-adm-border);
+    background: var(--fcu-adm-surface);
+    border-radius: 0 0 var(--fcu-adm-radius) var(--fcu-adm-radius);
+}
+
+.fcu-save-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fcu-save-bar .button-large {
+    width: 100%;
+    text-align: center;
+    padding: 10px 24px;
+}
+
+.fcu-wrap .fcu-save-hint {
+    margin: 0;
+    font-size: 12px;
+    text-align: center;
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-wrap .fcu-unsaved {
+    margin: 8px 0 0;
+    font-size: 12px;
+    text-align: center;
+    color: var(--fcu-adm-text-soft);
+}
+
+/* A text button (Reset design to this template). */
+.fcu-wrap .fcu-link-btn {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fcu-adm-text);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.fcu-wrap .fcu-link-btn:disabled {
+    color: var(--fcu-adm-text-muted);
+    text-decoration: none;
+    cursor: default;
+}
+
+.fcu-wrap .fcu-link-btn:focus-visible {
+    outline: 2px solid var(--fcu-adm-accent);
+    outline-offset: 2px;
+}
+
+/* A sentence with a number field in it ("Offer returns after N days"). */
+.fcu-wrap .fcu-inline-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--fcu-adm-text);
+}
+
+/* Live Preview Panel: stays in view while the tabs scroll, and scrolls on
+   its own when the widget is taller than the window. */
+.fcu-editor-preview {
+    --fcu-adm-sticky-top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+    flex: 1 1 300px;
+    min-width: 300px;
+    max-width: 420px;
+    position: sticky;
+    top: var(--fcu-adm-sticky-top);
+    align-self: flex-start;
+    max-height: calc(100vh - var(--fcu-adm-sticky-top) - 16px);
+    overflow-y: auto;
+    border-radius: var(--fcu-adm-radius);
+}
+
+.fcu-preview-header {
+    background: var(--fcu-adm-surface-alt);
+    border: 1px solid var(--fcu-adm-border);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.fcu-preview-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fcu-adm-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fcu-preview-context {
+    font-size: 12px;
+    color: var(--fcu-adm-text-muted);
+}
+
+/* The stage depicts a storefront page, so it stays light (with shop-default
+   text) in a dark admin; the widget itself is painted by frontend.css and the
+   offer's skin. */
+.fcu-preview-stage {
+    background: #ffffff;
+    color: #2F3448;
+    border-radius: 8px;
+    padding: 1px 0;
+}
+
+/* Layout-transparent wrapper the preview needs around some storefront nodes. */
+.fcu-preview-slot {
+    display: contents;
+}
+
+/* WordPress's admin forms.css repaints every checkbox, radio and number
+   input, and wins over frontend.css by specificity. Hand the preview's
+   controls back to the browser so frontend.css styles them as on the shop. */
+.fcu-preview-stage input[type="checkbox"],
+.fcu-preview-stage input[type="radio"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    margin: 0;
+    min-width: 0;
+}
+
+.fcu-preview-stage input[type="checkbox"]::before,
+.fcu-preview-stage input[type="radio"]::before {
+    content: none;
+}
+
+.fcu-preview-stage input[type="number"] {
+    min-height: 0;
+    line-height: normal;
+}
+
+.fcu-preview-body {
+    background: var(--fcu-adm-surface);
+    border: 1px solid var(--fcu-adm-border);
+    border-top: none;
+    border-radius: 0 0 var(--fcu-adm-radius) var(--fcu-adm-radius);
+    padding: 24px 20px;
+}
+
+.fcu-preview-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--fcu-adm-text-muted);
+    margin: 12px 0 0;
+}
+
+/* Date range selector */
+.fcu-date-select {
+    padding: 8px 12px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: var(--fcu-adm-radius);
+    font-size: 14px;
+    color: var(--fcu-adm-text);
+    background: var(--fcu-adm-surface);
+    cursor: pointer;
+}
+
+.fcu-date-select:focus {
+    border-color: var(--fcu-adm-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--fcu-adm-accent-soft);
+}
+
+.fcu-table thead th.fcu-col-num {
+    text-align: end;
+}
+
+/* Responsive. Side by side, the form gives way first (down to the width the
+   preview needs); when the page is too narrow for both, the preview goes
+   under the form. */
+@container fcu-page (max-width: 700px) {
+    .fcu-editor {
+        flex-direction: column;
+    }
+
+    .fcu-editor-sidebar {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
+
+    .fcu-editor-preview {
+        flex: 0 0 auto;
+        min-width: 0;
+        max-width: 100%;
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .fcu-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ─── Parity build: editor additions ─── */
+
+.fcu-sub-radios {
+    margin: 4px 0 8px;
+    margin-inline-start: 24px;
+    padding-inline-start: 8px;
+    border-inline-start: 2px solid var(--fcu-adm-border-soft);
+}
+
+.fcu-continue-row {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--fcu-adm-border-soft);
+}
+
+/* Volume tier editor */
+.fcu-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.fcu-tier-row {
+    display: grid;
+    grid-template-columns: 64px 90px 1fr 56px 28px;
+    gap: 8px;
+    align-items: center;
+}
+
+.fcu-tier-row--head {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fcu-adm-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.fcu-tier-row input[type="number"],
+.fcu-tier-row input[type="text"] {
+    padding: 5px 8px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 5px;
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fcu-tier-row input[type="checkbox"] {
+    justify-self: center;
+}
+
+/* Design tab fields */
+.fcu-design-color,
+.fcu-design-size {
+    margin-top: 8px;
+}
+
+.fcu-design-color label,
+.fcu-design-size label {
+    display: block;
+    font-size: 12px;
+    color: var(--fcu-adm-text-soft);
+    margin-bottom: 3px;
+}
+
+.fcu-design-color__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fcu-design-color__row input[type="color"] {
+    width: 36px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 6px;
+    background: var(--fcu-adm-surface);
+    cursor: pointer;
+}
+
+.fcu-design-color__row input[type="text"] {
+    width: 90px;
+    padding: 5px 8px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 5px;
+    font-size: 13px;
+    font-family: monospace;
+}
+
+.fcu-design-size__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fcu-design-size__row input {
+    width: 70px;
+    padding: 5px 8px;
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.fcu-design-size__unit {
+    font-size: 12px;
+    color: var(--fcu-adm-text-soft);
+}
+
+.fcu-design-inline {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.fcu-design-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    max-width: 340px;
+}
+
+/* ─── Design skin picker ─── */
+.fcu-skins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 10px;
+}
+
+.fcu-skin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    padding-inline: 8px 12px;
+    background: var(--fcu-adm-surface);
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fcu-adm-text);
+}
+
+.fcu-skin:hover { border-color: var(--fcu-adm-border-strong); }
+.fcu-skin.is-active { border-color: var(--fcu-adm-accent); box-shadow: 0 0 0 1px var(--fcu-adm-accent); }
+.fcu-skin:focus-visible { outline: 2px solid var(--fcu-adm-accent); outline-offset: 2px; }
+
+/* A miniature of each skin, so the picker shows the look rather than naming it. */
+.fcu-skin__chip {
+    width: 26px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid #e2e4e9;
+}
+
+.fcu-skin__chip--glass {
+    border-radius: 7px;
+    border-color: rgba(255, 255, 255, .8);
+    background: linear-gradient(135deg, #7aa79a, #cbb79b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.fcu-skin__chip--theme {
+    background: repeating-linear-gradient(45deg, #f0f0f1 0 4px, #fff 4px 8px);
+    border-style: dashed;
+}
+
+/* Layout chips show the ARRANGEMENT: stacked = rows, amazon = a row of covers
+   over a price bar. */
+.fcu-skin__chip--layout-stacked {
+    background:
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 3px 4px / 20px 3px,
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 3px 9px / 20px 3px,
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 3px 14px / 20px 3px;
+}
+.fcu-skin__chip--layout-amazon {
+    background:
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 3px 4px / 5px 8px,
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 10px 4px / 5px 8px,
+        linear-gradient(#c3c7ce, #c3c7ce) no-repeat 17px 4px / 5px 8px,
+        linear-gradient(#f0a33c, #f0a33c) no-repeat 3px 14px / 19px 3px;
+}
+
+/* ─── Fluent look: page canvas, controls, portal nesting ──────────────────
+   Everything here paints with the tokens above, so it follows FluentHub's
+   theme (light or dark) and still stands alone on a plain WP admin screen. */
+
+.fcu-wrap {
+    color: var(--fcu-adm-text);
+}
+
+/* WordPress paints the admin canvas white-ish; Fluent apps sit on a tinted
+   page with the content on raised surfaces. Scoped to the body class WP puts
+   we add ourselves via the admin_body_class filter, so it does not depend on
+   how WordPress derives a class name from the page hook. */
+body.fcu-admin-page #wpcontent,
+body.fcu-admin-page #wpbody-content {
+    background: var(--body-bg, #f3f5fa);
+}
+
+.fluent_theme_dark body.fcu-admin-page #wpcontent,
+.fluent_theme_dark body.fcu-admin-page #wpbody-content,
+body.fcu-admin-page.fluent_theme_dark #wpcontent,
+body.fcu-admin-page.fluent_theme_dark #wpbody-content {
+    background: var(--body-bg-dark, #11171d);
+}
+
+/* Inside the FluentHub portal the shell zeroes WordPress's own gutters and
+   gives FluentCart's pages `padding: 24px 24px 24px 0` (.fl_app.fluent-cart-
+   admin-pages in fluent-toolkit's unified-ui.css; the shell supplies the left
+   gap). Ours take the same, so they line up with FluentCart's screens. */
+.fluent_uui .fcu-wrap {
+    max-width: none;
+    margin: 0;
+    padding: 24px 24px 24px 0;
+}
+
+/* Native WP controls read as "a different app" next to Element Plus. These
+   rules restyle only the controls inside our page. */
+.fcu-wrap .button,
+.fcu-wrap select,
+.fcu-wrap input[type="text"],
+.fcu-wrap input[type="number"]:not(.fcu-widget *),
+.fcu-wrap input[type="search"],
+.fcu-wrap textarea {
+    border: 1px solid var(--fcu-adm-input-border);
+    border-radius: var(--fcu-adm-radius);
+    background: var(--fcu-adm-surface);
+    color: var(--fcu-adm-text);
+    box-shadow: none;
+}
+
+.fcu-wrap .button {
+    height: auto;
+    min-height: 36px;
+    padding: 7px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.fcu-wrap .button:hover {
+    background: var(--fcu-adm-surface-hover);
+    border-color: var(--fcu-adm-border-strong);
+    color: var(--fcu-adm-text);
+}
+
+.fcu-wrap .button-primary,
+.fcu-wrap .button-primary:hover,
+.fcu-wrap .button-primary:focus {
+    background: var(--fcu-adm-accent);
+    border-color: var(--fcu-adm-accent);
+    color: var(--fct-surface, #ffffff);
+    text-shadow: none;
+}
+
+.fcu-wrap .button-primary:hover {
+    background: var(--fcu-adm-accent-hover);
+    border-color: var(--fcu-adm-accent-hover);
+}
+
+/* A button that is busy ("Saving...") or cannot act yet keeps the page's own
+   colours, dimmed. WordPress paints every disabled button pale grey, which
+   is a bright bar on FluentCart's dark theme. */
+.fcu-wrap .button.button-primary:disabled {
+    background: var(--fcu-adm-accent) !important;
+    border-color: var(--fcu-adm-accent) !important;
+    color: var(--fct-surface, #ffffff) !important;
+    opacity: 0.7;
+}
+
+.fcu-wrap .button:not(.button-primary):disabled {
+    background: var(--fcu-adm-surface) !important;
+    border-color: var(--fcu-adm-input-border) !important;
+    color: var(--fcu-adm-text) !important;
+    opacity: 0.6;
+}
+
+/* FluentCart's admin stylesheet colours bare elements: `p`, and in dark mode
+   `p`, `span` and the headings (`:is(p,span):where(.fluent_theme_dark *)`,
+   2.3.3). On this page a <span> then ignores the colour of the button, notice
+   or chip it sits in (the Save Offer label came out in the button's own
+   colour), and the preview, which stays light, got dark-mode text. These
+   selectors weigh the same as FluentCart's (one element) and come later, so
+   they win over it and still lose to every class rule here and in
+   frontend.css: text takes the colour of what it is in. */
+span:where(.fcu-wrap *),
+:is(p, h1, h2, h3, h4, h5, h6):where(.fcu-preview-stage *) {
+    color: inherit;
+}
+
+.fcu-wrap .button:focus-visible,
+.fcu-wrap select:focus,
+.fcu-wrap input:focus,
+.fcu-wrap textarea:focus {
+    outline: none;
+    border-color: var(--fcu-adm-accent);
+    box-shadow: none;
+}
+
+.fcu-wrap input::placeholder,
+.fcu-wrap textarea::placeholder {
+    color: var(--fcu-adm-text-muted);
+}
+
+/* WP's .description is a mid-grey that disappears on a dark portal. */
+.fcu-wrap .description {
+    color: var(--fcu-adm-text-soft);
+}
+
+/* Checkboxes and radios as FluentCart draws them (dark when on) rather than
+   WordPress blue. WordPress paints both itself (forms.css), so its checked
+   mark is restated here; the preview's storefront controls are left alone. */
+.fcu-wrap input[type="checkbox"]:not(.fcu-widget *),
+.fcu-wrap input[type="radio"]:not(.fcu-widget *) {
+    border-color: var(--fcu-adm-input-border);
+    box-shadow: none;
+}
+
+.fcu-wrap input[type="radio"]:checked:not(.fcu-widget *) {
+    border-color: var(--fcu-adm-accent);
+}
+
+.fcu-wrap input[type="radio"]:checked:not(.fcu-widget *)::before {
+    background-color: var(--fcu-adm-accent);
+}
+
+.fcu-wrap input[type="checkbox"]:checked:not(.fcu-widget *) {
+    background-color: var(--fcu-adm-accent);
+    border-color: var(--fcu-adm-accent);
+}
+
+.fcu-wrap input[type="checkbox"]:checked:not(.fcu-widget *)::before {
+    content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E");
+}
+
+.fluent_theme_dark .fcu-wrap input[type="checkbox"]:checked:not(.fcu-widget *)::before {
+    content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23151d26%27%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Margin and padding: one row per element, four small boxes per value. */
+.fcu-spacing {
+    border-collapse: collapse;
+    margin-top: 14px;
+}
+.fcu-spacing th,
+.fcu-spacing td {
+    padding: 4px 0;
+    padding-inline-end: 12px;
+    text-align: start;
+    font-weight: 400;
+    vertical-align: middle;
+}
+.fcu-spacing thead th {
+    font-weight: 600;
+    font-size: 12px;
+}
+.fcu-spacing__box {
+    display: inline-flex;
+    gap: 3px;
+}
+.fcu-spacing__box input {
+    width: 46px;
+    min-width: 0;
+    padding: 0 4px;
+    text-align: center;
+}
+/* The table needs the form at its full 600px. In a narrower form each
+   element's two boxes go under its name, each with its own caption. */
+@container fcu-page (max-width: 940px) {
+    .fcu-spacing thead { display: none; }
+    .fcu-spacing tr { display: block; margin-bottom: 10px; }
+    .fcu-spacing th,
+    .fcu-spacing td { display: block; padding: 2px 0; }
+    .fcu-spacing td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        color: var(--fcu-adm-text-soft);
+    }
+}
+
+/* Keyboard focus stays visible where FluentCart's flat focus style has none. */
+.fcu-wrap .button:focus-visible,
+.fcu-tabs button:focus-visible {
+    outline: 2px solid var(--fcu-adm-accent);
+    outline-offset: 2px;
+}
+
+/* Workaround: FluentCart's top-bar light/dark menu (dark-mode-toggle.js
+   appends #fct-theme-dropdown-container to <body>) is styled only by
+   FluentCart's taxonomy.css, whose unscoped .wrap rules would restyle this
+   page. These rules restate its dropdown styles (FluentCart 2.3.3). Can go
+   when FluentCart ships them with the menu itself. */
+.fct-theme-dropdown {
+    margin: 5px 0 0;
+    padding: 8px;
+    min-width: 160px;
+    list-style: none;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 -4px 16px -12px #0e121b1a, 0 16px 32px #0e121b1a;
+    animation: fct-dropdown-show .15s ease-out forwards;
+}
+
+.fct-theme-dropdown .fct-theme-dropdown__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #2f3448;
+    font-size: 14px;
+    text-align: start;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.fct-theme-dropdown .fct-theme-dropdown__item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.fct-theme-dropdown .fct-theme-dropdown__item:hover {
+    background-color: #f5f6f7;
+}
+
+.fct-theme-dropdown .fct-theme-dropdown__item:focus-visible {
+    outline: 2px solid #253241;
+    outline-offset: -2px;
+    background-color: #f5f6f7;
+}
+
+.fct-theme-dropdown .fct-theme-dropdown__item.is-active::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 10px;
+    width: 16px;
+    height: 14px;
+    transform: translateY(-50%) scale(.8);
+    background: no-repeat center url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="13" viewBox="0 0 16 13" fill="none"><path d="M1 8.5C1 8.5 2.5 8.5 4.5 12C4.5 12 10.0588 2.83333 15 1" stroke="%23758195" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+}
+
+html.fluent_theme_dark body .fct-theme-dropdown,
+body.fluent_theme_dark .fct-theme-dropdown {
+    background-color: #253241;
+}
+
+html.fluent_theme_dark body .fct-theme-dropdown__item,
+body.fluent_theme_dark .fct-theme-dropdown__item {
+    color: #f5f6f7;
+}
+
+html.fluent_theme_dark body .fct-theme-dropdown__item:hover,
+body.fluent_theme_dark .fct-theme-dropdown__item:hover,
+html.fluent_theme_dark body .fct-theme-dropdown__item:focus-visible,
+body.fluent_theme_dark .fct-theme-dropdown__item:focus-visible {
+    background-color: #2c3c4e;
+}
+
+html.fluent_theme_dark body .fct-theme-dropdown__item:focus-visible,
+body.fluent_theme_dark .fct-theme-dropdown__item:focus-visible {
+    outline-color: #f5f6f7;
+}
+
+@keyframes fct-dropdown-show {
+    0% { opacity: 0; transform: scale(.95) translateY(-8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fct-dropdown-hide {
+    0% { opacity: 1; transform: scale(1) translateY(0); }
+    to { opacity: 0; transform: scale(.95) translateY(-8px); }
+}

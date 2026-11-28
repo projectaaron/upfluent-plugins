@@ -1,0 +1,1359 @@
+/*
+ * Upsell & Cross-Sell for FluentCart - Frontend Widget Styles
+ *
+ * Colours and sizes come from the offer's Design settings, emitted as
+ * --fcu-* custom properties on the widget root (Frontend::design_style_attr()).
+ * Each falls back to FluentCart's --fct-* tokens (defined on :root and body by
+ * its product-card.css and single-product.css, checked on 2.3.3) and then to
+ * FluentCart's own default, so the "Adopt theme" skin, which emits no colour
+ * variables, looks like the store's product page.
+ *
+ * Margins and paddings: --fcu-{element}-{m|p}{t|r|b|l}, emitted only for the
+ * sides the merchant set (Frontend::layout_style_vars()); each rule keeps
+ * its own value as the fallback. Elements: wrap, head, badge, timer, rows, btn.
+ * Those sides are physical (the merchant set "left"); every other side and
+ * position is logical (inline start/end), so the widget mirrors in a
+ * right-to-left store language.
+ */
+
+/* Product-page position "below the Add to Cart buttons": FluentCart prints
+   that hook inside its two-column button grid (single-product.css, 2.3.3),
+   so the offer spans the whole row. */
+.fcu-placement--after-buy {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.fcu-widget {
+    box-sizing: border-box;
+    max-width: var(--fcu-max-width, none);
+    margin: var(--fcu-wrap-mt, 24px) var(--fcu-wrap-mr, 0) var(--fcu-wrap-mb, 24px) var(--fcu-wrap-ml, 0);
+    font-family: inherit;
+}
+
+.fcu-widget button,
+.fcu-widget input,
+.fcu-widget select {
+    font-family: inherit;
+}
+
+/* Hidden rows, chips, hints and whole widgets: a theme rule on label/div/span
+   must not beat the hidden attribute. */
+.fcu-widget[hidden],
+.fcu-widget [hidden] {
+    display: none !important;
+}
+
+/* Text kept for screen readers and copy, not shown (the raised-cents separator). */
+.fcu-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.fcu-widget :focus-visible {
+    outline: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    outline-offset: 2px;
+}
+
+/* ─── Design system (per-offer CSS custom properties) ───
+   Scoped to widgets that carry the vars so var-less HTML (the "Adopt theme"
+   skin, theme-overridden templates) keeps the classic look. The root text
+   colour is the product-title colour, so inherited text (hints, status,
+   the Amazon bar) reads on every skin, dark ones included. */
+.fcu-widget[style*="--fcu-bg"] {
+    background: var(--fcu-bg, transparent);
+    border: var(--fcu-border, none);
+    border-radius: var(--fcu-radius, 0);
+    padding: var(--fcu-wrap-pt, 16px) var(--fcu-wrap-pr, 16px) var(--fcu-wrap-pb, 16px) var(--fcu-wrap-pl, 16px);
+    color: var(--fcu-ptitle-color, #2F3448);
+}
+
+/* ─── Widget header (title + offer badge) ─── */
+.fcu-widget__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: var(--fcu-head-mt, 0) var(--fcu-head-mr, 0) var(--fcu-head-mb, 16px) var(--fcu-head-ml, 0);
+    padding: var(--fcu-head-pt, 0) var(--fcu-head-pr, 0) var(--fcu-head-pb, 0) var(--fcu-head-pl, 0);
+}
+
+.fcu-widget__title {
+    font-size: var(--fcu-title-size, 18px);
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: var(--fcu-title-color, var(--fct-heading-color, #2F3448));
+}
+
+.fcu-widget__header .fcu-widget__title {
+    margin: 0;
+}
+
+.fcu-offer-badge {
+    display: inline-block;
+    background: var(--fcu-badge-bg, #202223);
+    color: var(--fcu-badge-color, #ffffff);
+    font-size: var(--fcu-badge-size, 12px);
+    border: var(--fcu-badge-border, none);
+    border-radius: var(--fcu-badge-radius, 4px);
+    padding: var(--fcu-badge-pt, 2px) var(--fcu-badge-pr, 8px) var(--fcu-badge-pb, 2px) var(--fcu-badge-pl, 8px);
+    font-weight: 600;
+    line-height: 1.6;
+    vertical-align: middle;
+    margin: var(--fcu-badge-mt, 0) var(--fcu-badge-mr, 0) var(--fcu-badge-mb, 0) var(--fcu-badge-ml, 6px);
+}
+
+[dir="rtl"] .fcu-offer-badge {
+    margin: var(--fcu-badge-mt, 0) var(--fcu-badge-mr, 6px) var(--fcu-badge-mb, 0) var(--fcu-badge-ml, 0);
+}
+
+/* ─── Product cards (FBT, add-on, post-purchase) ─── */
+.fcu-widget__products {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Cards are transparent: they sit on the skin's panel, so a dark panel stays
+   dark and its light text stays readable. Border and corners follow
+   FluentCart's variant buttons on the product page. The checkbox, the cover
+   and the name are what toggle a row (two labels for its checkbox); the
+   cover's label lays out as if it were not there. */
+.fcu-product-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: var(--fcu-rows-mt, 0) var(--fcu-rows-mr, 0) var(--fcu-rows-mb, 0) var(--fcu-rows-ml, 0);
+    padding: var(--fcu-rows-pt, 12px) var(--fcu-rows-pr, 16px) var(--fcu-rows-pb, 12px) var(--fcu-rows-pl, 16px);
+    border: 1px solid var(--fcu-border-color, var(--fct-single-product-border-color, #d6dae1));
+    border-radius: var(--fct-variant-radius, 8px);
+    background: transparent;
+    transition: border-color 0.15s ease;
+}
+
+.fcu-product-card__cover {
+    display: contents;
+}
+
+.fcu-product-card label {
+    cursor: pointer;
+}
+
+.fcu-product-card:hover,
+.fcu-product-card:has(.fcu-product-check:checked) {
+    border-color: var(--fcu-checkbox-color, var(--fct-single-product-active-border-color, #253241));
+}
+
+.fcu-product-check,
+.fcu-addon-check,
+.fcu-volume-radio {
+    accent-color: var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+}
+
+.fcu-product-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* The trigger row is locked on, not unavailable: it renders like the other
+   boxes (not `disabled`, which browsers paint grey) and frontend.js cancels
+   its clicks. */
+.fcu-product-check--locked {
+    cursor: default;
+}
+
+.fcu-product-card:has(.fcu-product-check--locked) label {
+    cursor: default;
+}
+
+.fcu-widget__hint {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0.75;
+}
+
+.fcu-product-card__img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: var(--fct-card-border-color, #d6dae1);
+}
+
+.fcu-product-card__img--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fcu-product-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Product names wrap to two lines, then clamp (three on a phone). */
+.fcu-product-card__name,
+.fcu-cs-card__name {
+    margin: 0;
+    font-size: var(--fcu-ptitle-size, 14px);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--fcu-ptitle-color, var(--fct-card-primary-text-color, #2F3448));
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* On its own line under the name, so a clamped name can never hide it. */
+.fcu-product-card__trigger-label {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--fct-card-text-color, #565865);
+    background: var(--fct-card-border-color, #eef0f7);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.fcu-product-card__variant,
+.fcu-cs-card__variant {
+    font-size: var(--fcu-variant-size, 13px);
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+    margin-top: 2px;
+}
+
+.fcu-product-card__price {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+/* ─── Prices ─── */
+.fcu-price {
+    font-weight: 600;
+    font-size: var(--fcu-price-size, 14px);
+    color: var(--fcu-price-color, var(--fct-card-primary-text-color, #2F3448));
+}
+
+.fcu-price--sale {
+    font-size: var(--fcu-sale-size, 14px);
+    color: var(--fcu-sale-color, #d63638);
+}
+
+.fcu-price--original {
+    text-decoration: line-through;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+    font-weight: 400;
+    margin-inline-start: 6px;
+}
+
+/* ─── Per-item discount label chip ─── */
+.fcu-discount-label {
+    display: inline-block;
+    background: var(--fcu-label-bg, #d9d9d9);
+    color: var(--fcu-label-color, #202223);
+    font-size: var(--fcu-label-size, 12px);
+    border: var(--fcu-label-border, none);
+    border-radius: var(--fcu-label-radius, 4px);
+    padding: 1px 6px;
+    font-weight: 600;
+    margin-inline-start: 4px;
+}
+
+/* ─── Variant dropdown ─── */
+.fcu-variant-select {
+    display: inline-block;
+    font-size: var(--fcu-variant-size, 13px);
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed currentColor;
+    padding-block: 2px;
+    padding-inline: 0 16px;
+    margin-top: 2px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='%23666'%3E%3Cpath d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    background-size: 8px;
+    max-width: 200px;
+}
+
+[dir="rtl"] .fcu-variant-select {
+    background-position: left 2px center;
+}
+
+.fcu-variant-select:hover,
+.fcu-variant-select:focus {
+    color: var(--fcu-ptitle-color, var(--fct-card-primary-text-color, #2F3448));
+}
+
+/* ─── Buttons ───
+   The "Adopt theme" skin falls through to FluentCart's card button tokens. */
+.fcu-widget__btn,
+.fcu-cs-card__add-btn {
+    background: var(--fcu-btn-bg, var(--fct-card-btn-bg-color, #253241));
+    color: var(--fcu-btn-color, var(--fct-card-btn-text-color, #ffffff));
+    font-size: var(--fcu-btn-size, 15px);
+    border-radius: var(--fcu-btn-radius, var(--fct-btn-radius, 8px));
+    border: none;
+    margin: var(--fcu-btn-mt, 0) var(--fcu-btn-mr, 0) var(--fcu-btn-mb, 0) var(--fcu-btn-ml, 0);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.fcu-widget__btn:hover,
+.fcu-cs-card__add-btn:hover { opacity: 0.9; }
+
+.fcu-widget__btn:active,
+.fcu-cs-card__add-btn:active { opacity: 0.8; }
+
+.fcu-widget__btn:disabled,
+.fcu-cs-card__add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.fcu-widget__btn[aria-busy="true"],
+.fcu-cs-card__add-btn[aria-busy="true"] { cursor: progress; }
+
+/* Themes reset buttons on hover and focus by element and attribute
+   (e.g. `[type=button]:hover`, `button:focus`), which outranks a single class.
+   Every widget button restates its own colours one level higher. */
+.fcu-widget .fcu-widget__btn:is(:hover, :focus, :focus-visible, :active),
+.fcu-widget .fcu-cs-card__add-btn:is(:hover, :focus, :focus-visible, :active),
+.fcu-widget .fcu-az-buy:is(:hover, :focus, :focus-visible, :active) {
+    background: var(--fcu-btn-bg, var(--fct-card-btn-bg-color, #253241));
+    color: var(--fcu-btn-color, var(--fct-card-btn-text-color, #ffffff));
+}
+
+.fcu-widget .fcu-slider__arrow:is(:hover, :focus, :focus-visible, :active) {
+    background: transparent;
+    color: inherit;
+}
+
+.fcu-widget .fcu-pp-decline:is(:focus, :focus-visible, :active) {
+    background: transparent;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+}
+
+.fcu-widget .fcu-pp-decline:hover {
+    background: transparent;
+    color: var(--fcu-ptitle-color, var(--fct-card-primary-text-color, #2F3448));
+}
+
+.fcu-widget .fcu-az-toggle:is(:focus, :focus-visible, :active) {
+    background: transparent;
+    color: inherit;
+}
+
+.fcu-widget .fcu-az-toggle:hover {
+    background: rgba(15, 17, 17, 0.05);
+    color: inherit;
+}
+
+.fcu-widget__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: var(--fcu-btn-pt, 14px) var(--fcu-btn-pr, 24px) var(--fcu-btn-pb, 14px) var(--fcu-btn-pl, 24px);
+}
+
+.fcu-widget__btn-compared {
+    text-decoration: line-through;
+    opacity: 0.6;
+    font-weight: 400;
+}
+
+.fcu-widget__btn--loading .fcu-widget__btn-text::after,
+.fcu-widget__btn--loading .fcu-az-buy__label::after {
+    content: '...';
+    animation: fcu-dots 1s steps(3, end) infinite;
+}
+
+@keyframes fcu-dots {
+    0% { content: ''; }
+    33% { content: '.'; }
+    66% { content: '..'; }
+    100% { content: '...'; }
+}
+
+/* ─── Status line (results and errors; role="status") ─── */
+.fcu-widget__status {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.fcu-widget__status:not(:empty) {
+    margin-top: 10px;
+}
+
+.fcu-widget__status--error {
+    color: var(--fcu-sale-color, #b42318);
+}
+
+.fcu-widget__status a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* "View cart" and "Continue to checkout" side by side; the space trails the
+   first so the second starts flush when it wraps to its own line. */
+.fcu-widget__status a:not(:last-child) {
+    margin-inline-end: 12px;
+}
+
+/* ─── "You save" on a bundle (frontend.js updateTotal()) ─── */
+.fcu-widget__saving {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ─── Everything offered is in the cart ───
+   One line and a button to the cart stand in for the claim button
+   (frontend.js updateDoneState()). */
+.fcu-widget__done-text {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ─── An offer that ended while keyboard focus was inside it ───
+   The line takes the widget's place and the focus (frontend.js endOffer()). */
+.fcu-offer-ended {
+    margin: 24px 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.fcu-offer-ended:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* ─── Cross-sell row (native horizontal scroll) ─── */
+.fcu-slider__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--fcu-head-mt, 0) var(--fcu-head-mr, 0) var(--fcu-head-mb, 16px) var(--fcu-head-ml, 0);
+    padding: var(--fcu-head-pt, 0) var(--fcu-head-pr, 0) var(--fcu-head-pb, 0) var(--fcu-head-pl, 0);
+}
+
+.fcu-slider__header .fcu-widget__title {
+    margin: 0;
+}
+
+.fcu-slider__nav {
+    display: flex;
+    gap: 6px;
+}
+
+.fcu-slider__arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--fcu-border-color, var(--fct-card-border-color, #d6dae1));
+    border-radius: 8px;
+    background: transparent;
+    font-size: 20px;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    line-height: 1;
+    padding: 0;
+}
+
+.fcu-slider__arrow:hover:not(:disabled) {
+    border-color: var(--fcu-checkbox-color, var(--fct-card-primary-text-color, #2F3448));
+}
+
+.fcu-slider__arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* No mirroring rule for the arrows: ‹ and › are bidi-mirrored characters, so
+   in a right-to-left row Previous (at the inline start) already points right. */
+
+/* One card per view, two from 520px of widget width, three from 780px. */
+.fcu-slider__track {
+    container-type: inline-size;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    padding: 2px 2px 8px;
+}
+
+.fcu-slider__slides {
+    display: flex;
+    gap: 12px;
+}
+
+/* Positioned, so the screen-reader text in a card scrolled out of view stays
+   inside the row instead of widening the page. */
+.fcu-slider__slide {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.fcu-cs-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: var(--fcu-rows-mt, 0) var(--fcu-rows-mr, 0) var(--fcu-rows-mb, 0) var(--fcu-rows-ml, 0);
+    padding: var(--fcu-rows-pt, 16px) var(--fcu-rows-pr, 20px) var(--fcu-rows-pb, 16px) var(--fcu-rows-pl, 20px);
+    border: 1px solid var(--fcu-border-color, var(--fct-single-product-border-color, #d6dae1));
+    border-radius: var(--fct-variant-radius, 8px);
+    background: transparent;
+}
+
+@container (min-width: 520px) {
+    .fcu-slider__slide { flex-basis: calc((100% - 12px) / 2); }
+    .fcu-cs-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: var(--fcu-rows-pt, 14px) var(--fcu-rows-pr, 14px) var(--fcu-rows-pb, 14px) var(--fcu-rows-pl, 14px); }
+    .fcu-cs-card__info { width: 100%; }
+    .fcu-cs-card__add-btn { width: 100%; justify-content: center; margin-top: auto; }
+}
+
+@container (min-width: 780px) {
+    .fcu-slider__slide { flex-basis: calc((100% - 24px) / 3); }
+}
+
+.fcu-cs-card__img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: var(--fct-card-border-color, #eef0f7);
+}
+
+.fcu-cs-card__img--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fcu-cs-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fcu-cs-card__price {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.fcu-cs-card__add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--fcu-btn-pt, 10px) var(--fcu-btn-pr, 20px) var(--fcu-btn-pb, 10px) var(--fcu-btn-pl, 20px);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ─── Post-purchase offer surface ─── */
+.fcu-widget--post-purchase {
+    max-width: var(--fcu-max-width, 480px);
+    margin: var(--fcu-wrap-mt, 24px) var(--fcu-wrap-mr, auto) var(--fcu-wrap-mb, 24px) var(--fcu-wrap-ml, auto);
+    padding: var(--fcu-wrap-pt, 24px) var(--fcu-wrap-pr, 24px) var(--fcu-wrap-pb, 24px) var(--fcu-wrap-pl, 24px);
+    border: 1px solid var(--fct-single-product-border-color, #d6dae1);
+    border-radius: var(--fct-container-radius, 8px);
+    background: var(--fct-card-bg, #ffffff);
+}
+
+.fcu-pp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: var(--fcu-head-mt, 0) var(--fcu-head-mr, 0) var(--fcu-head-mb, 10px) var(--fcu-head-ml, 0);
+    padding: var(--fcu-head-pt, 0) var(--fcu-head-pr, 0) var(--fcu-head-pb, 0) var(--fcu-head-pl, 0);
+}
+
+.fcu-pp-head__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.fcu-pp-headline {
+    margin: 0 0 4px;
+    font-size: var(--fcu-title-size, 20px);
+    line-height: 1.25;
+}
+
+.fcu-pp-sub {
+    margin: 0;
+    font-size: var(--fcu-variant-size, 14px);
+    line-height: 1.45;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+}
+
+.fcu-pp-timer {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: var(--fcu-timer-mt, 0) var(--fcu-timer-mr, 0) var(--fcu-timer-mb, 12px) var(--fcu-timer-ml, 0);
+    padding: var(--fcu-timer-pt, 0) var(--fcu-timer-pr, 0) var(--fcu-timer-pb, 0) var(--fcu-timer-pl, 0);
+    font-size: 13px;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+}
+
+.fcu-pp-timer__clock {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fcu-sale-color, #dc2626);
+}
+
+.fcu-pp-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--fcu-ptitle-color, var(--fct-card-text-color, #565865));
+    margin-bottom: 12px;
+}
+
+.fcu-pp-desc p { margin: 0 0 8px; }
+.fcu-pp-desc p:last-child { margin-bottom: 0; }
+
+.fcu-pp-bullets {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fcu-pp-bullets li {
+    position: relative;
+    padding-inline-start: 22px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fcu-ptitle-color, var(--fct-card-primary-text-color, #2F3448));
+}
+
+.fcu-pp-bullets li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 2px;
+    top: 0.42em;
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    border-bottom: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    transform: rotate(-45deg);
+}
+
+.fcu-pp-decline {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 6px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+
+.fcu-widget__badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 600;
+    margin: var(--fcu-badge-mt, 0) var(--fcu-badge-mr, 0) var(--fcu-badge-mb, 0) var(--fcu-badge-ml, 0);
+    padding: var(--fcu-badge-pt, 4px) var(--fcu-badge-pr, 10px) var(--fcu-badge-pb, 4px) var(--fcu-badge-pl, 10px);
+    border-radius: 20px;
+}
+
+.fcu-product-card--compact {
+    padding: var(--fcu-rows-pt, 8px) var(--fcu-rows-pr, 12px) var(--fcu-rows-pb, 8px) var(--fcu-rows-pl, 12px);
+    cursor: default;
+}
+
+.fcu-product-card--compact .fcu-product-card__img {
+    width: 48px;
+    height: 48px;
+}
+
+.fcu-widget__note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+    margin: 8px 0 0;
+}
+
+/* ─── Countdown timer: one compact row ─── */
+.fcu-countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 10px;
+    background: #17181a;
+    color: #fff;
+    border-radius: 8px;
+    padding: var(--fcu-timer-pt, 7px) var(--fcu-timer-pr, 12px) var(--fcu-timer-pb, 7px) var(--fcu-timer-pl, 12px);
+    margin: var(--fcu-timer-mt, 0) var(--fcu-timer-mr, 0) var(--fcu-timer-mb, 12px) var(--fcu-timer-ml, 0);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.fcu-countdown__title {
+    font-weight: 800;
+}
+
+.fcu-countdown__subtitle {
+    color: #b8bcc4;
+}
+
+.fcu-countdown__digits {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.fcu-countdown__unit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.fcu-countdown__unit b {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffd84d;
+    font-variant-numeric: tabular-nums;
+}
+
+.fcu-countdown__unit small {
+    font-size: 11px;
+    color: #8f939c;
+}
+
+/* An expired timer keeps its space, so nothing below it moves. */
+.fcu-countdown--expired {
+    visibility: hidden;
+}
+
+/* ─── Quantity picker ─── */
+.fcu-qty-input {
+    box-sizing: border-box; /* themes pad number inputs; keep the set width */
+    width: 56px;
+    padding: 6px 6px;
+    border: 1px solid #d6dae1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2F3448;
+    font-size: 13px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ─── Product add-on ("Goes well with") ─── */
+.fcu-addon-card .fcu-addon-check {
+    width: 18px;
+    height: 18px;
+}
+
+.fcu-addon-card.fcu-addon-card--busy {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Already in the cart (and not this offer's to remove): out of the offer, and
+   done rather than unavailable, so nothing is greyed. The row no longer
+   answers a click, so it does not light up on hover either. */
+.fcu-product-card--in-cart,
+.fcu-product-card--in-cart label {
+    cursor: default;
+}
+
+.fcu-product-card.fcu-product-card--in-cart:hover {
+    border-color: var(--fcu-border-color, var(--fct-single-product-border-color, #d6dae1));
+}
+
+/* The tick frontend.js puts where the row's checkbox was (setDoneMark()):
+   a ring and a check in the checkbox colour, which the merchant already
+   chose to read on the panel. */
+.fcu-product-card__done {
+    box-sizing: border-box;
+    position: relative;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-block: 3px;
+    margin-inline: 4px 3px; /* a checkbox's own margin, so the rows line up */
+    border: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    border-radius: 50%;
+}
+
+.fcu-product-card__done::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    border-bottom: 2px solid var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.fcu-addon-card .fcu-product-card__done {
+    width: 18px;
+    height: 18px;
+}
+
+.fcu-addon-card__state,
+.fcu-product-card__state {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fcu-checkbox-color, var(--fct-card-btn-bg-color, #253241));
+}
+
+/* ─── Volume discount ("Bundle & save") ─── */
+.fcu-volume-variant {
+    margin-bottom: 10px;
+    max-width: 280px;
+}
+
+.fcu-volume-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fcu-volume-tier {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: var(--fcu-rows-mt, 0) var(--fcu-rows-mr, 0) var(--fcu-rows-mb, 0) var(--fcu-rows-ml, 0);
+    padding: var(--fcu-rows-pt, 16px) var(--fcu-rows-pr, 14px) var(--fcu-rows-pb, 16px) var(--fcu-rows-pl, 14px);
+    border: 1px solid var(--fcu-border-color, var(--fct-single-product-border-color, #d6dae1));
+    border-radius: var(--fct-variant-radius, 8px);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fcu-volume-tier:has(.fcu-volume-radio:checked) {
+    border-color: var(--fcu-checkbox-color, var(--fct-single-product-active-border-color, #253241));
+    box-shadow: 0 0 0 1px var(--fcu-checkbox-color, var(--fct-single-product-active-border-color, #253241));
+}
+
+.fcu-volume-tier--popular {
+    border-color: #b9bec9;
+}
+
+.fcu-volume-tier__tag {
+    position: absolute;
+    top: -10px;
+    inset-inline-end: 12px;
+    background: var(--fcu-badge-bg, #202223);
+    color: var(--fcu-badge-color, #fff);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--fcu-badge-radius, 4px);
+}
+
+.fcu-volume-radio {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.fcu-volume-tier__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fcu-volume-tier__name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--fcu-ptitle-color, #2F3448);
+}
+
+.fcu-volume-tier__label {
+    display: inline-block;
+    margin-inline-start: 4px;
+    padding: 0 6px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fcu-volume-tier__sub {
+    font-size: 13px;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+}
+
+.fcu-volume-tier__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.fcu-volume-tier__price .fcu-price--sale {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* ─── Amazon layout (FBT only) ────────────────────────────────────────────
+   A layout, not a skin: it rearranges the DOM into a cover strip, a single
+   "Buy all N" price button and a collapsible checklist. Colours still come
+   from the offer's Design settings (the --fcu-* vars), so a merchant can run
+   this layout in any skin. The product cards inside .fcu-az-list are the
+   exact same markup the stacked layout renders, which is why every checkbox,
+   variant and pricing script keeps working untouched. */
+
+.fcu-az-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.fcu-az-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0 10px;
+}
+
+/* A cover and the "+" before it wrap as one, so no line starts with "+".
+   The "+" shows only after a cover that is still shown. */
+.fcu-az-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fcu-az-item .fcu-az-plus {
+    display: none;
+}
+
+.fcu-az-item:not([hidden]) ~ .fcu-az-item .fcu-az-plus {
+    display: inline;
+}
+
+/* The items by name, so the shopper sees what "Buy all N" adds. */
+.fcu-az-names {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--fcu-variant-color, var(--fct-card-text-color, #565865));
+}
+
+.fcu-az-names li {
+    margin: 0;
+}
+
+.fcu-az-names li:not([hidden]) ~ li::before {
+    content: '+';
+    margin-inline: 6px;
+}
+
+/* An unticked item is not in the price. */
+.fcu-az-names li.is-off {
+    text-decoration: line-through;
+}
+
+.fcu-widget--all-in-cart .fcu-az-names li.is-off {
+    text-decoration: none;
+}
+
+.fcu-az-tile {
+    width: 92px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f7f7;
+    border-radius: 4px;
+    padding: 6px;
+    box-sizing: border-box;
+    transition: opacity 0.18s ease, filter 0.18s ease;
+}
+
+/* Unchecking a row in the drawer dims its cover, so the strip always shows
+   what the "Buy all N" price actually covers. */
+.fcu-az-item.is-off .fcu-az-tile {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+/* With every item in the cart there is no price to cover: the covers show. */
+.fcu-widget--all-in-cart .fcu-az-item.is-off .fcu-az-tile {
+    opacity: 1;
+    filter: none;
+}
+
+.fcu-az-img {
+    max-width: 54px;
+    max-height: 82px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.fcu-az-img--placeholder {
+    width: 54px;
+    height: 82px;
+    background: linear-gradient(135deg, #e9ecef 25%, #f3f5f7 25%, #f3f5f7 50%, #e9ecef 50%, #e9ecef 75%, #f3f5f7 75%);
+    background-size: 12px 12px;
+    border-radius: 3px;
+}
+
+.fcu-az-plus {
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--fcu-variant-color, #565959);
+    padding: 0 2px;
+    user-select: none;
+}
+
+/* Capped, so the list toggle sits next to the price, not a screen away. */
+.fcu-az-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    max-width: 520px;
+}
+
+/* The "Buy all N" bar is the claim button and looks like one. */
+.fcu-az-buy {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: var(--fcu-btn-mt, 0) var(--fcu-btn-mr, 0) var(--fcu-btn-mb, 0) var(--fcu-btn-ml, 0);
+    padding: var(--fcu-btn-pt, 11px) var(--fcu-btn-pr, 16px) var(--fcu-btn-pb, 11px) var(--fcu-btn-pl, 16px);
+    border: 0;
+    border-radius: var(--fcu-btn-radius, var(--fct-btn-radius, 8px));
+    background: var(--fcu-btn-bg, var(--fct-card-btn-bg-color, #253241));
+    color: var(--fcu-btn-color, var(--fct-card-btn-text-color, #ffffff));
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.fcu-az-buy:hover:not(:disabled) { opacity: 0.9; }
+.fcu-az-buy:active:not(:disabled) { opacity: 0.8; }
+
+.fcu-az-buy:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.fcu-az-buy__label {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.fcu-az-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Amazon raises the cents; price_superscript_html() wraps them in <sup>. */
+.fcu-az-price sup {
+    font-size: 0.62em;
+    top: -0.45em;
+    position: relative;
+    font-weight: 700;
+    margin-inline-start: 1px;
+}
+
+.fcu-az-price s {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.fcu-az-toggle {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    color: inherit;
+    border-radius: 4px;
+}
+
+.fcu-az-toggle svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.2s ease;
+}
+
+.fcu-az-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.fcu-az-list {
+    padding-top: 6px;
+}
+
+/* Inside the drawer the rows are a plain checklist, not standalone cards —
+   Amazon puts the checkbox first and drops the boxed look. */
+.fcu-az-list .fcu-product-card {
+    border: 0;
+    box-shadow: none;
+    padding: var(--fcu-rows-pt, 8px) var(--fcu-rows-pr, 2px) var(--fcu-rows-pb, 8px) var(--fcu-rows-pl, 2px);
+    gap: 10px;
+}
+
+.fcu-az-list .fcu-product-card__img {
+    width: 44px;
+    height: 44px;
+}
+
+/* ─── Design skins ───────────────────────────────────────────────────────
+   Skins are mostly CSS custom properties emitted by design_style_attr().
+   Only what the variable set cannot express lives here: Glass's backdrop
+   blur, and the Adopt theme skin's panel (it emits no colour variables, so the
+   root rule above does not apply). */
+
+.fcu-widget--skin-theme {
+    padding: var(--fcu-wrap-pt, 16px) var(--fcu-wrap-pr, 16px) var(--fcu-wrap-pb, 16px) var(--fcu-wrap-pl, 16px);
+    border: 1px solid var(--fct-single-product-border-color, #d6dae1);
+    border-radius: var(--fct-container-radius, 8px);
+    background: var(--fct-card-bg, transparent);
+    /* currentColor on `color` is the inherited colour: the theme's own text
+       wherever FluentCart's product-page tokens are not loaded. */
+    color: var(--fct-single-product-primary-text-color, currentColor);
+    /* Text inside reads FluentCart's tokens first (unchanged where they are
+       loaded); without them it inherits instead of falling to fixed dark
+       colours, so the skin follows a dark theme on any page. */
+    --fcu-title-color: var(--fct-heading-color, currentColor);
+    --fcu-ptitle-color: var(--fct-card-primary-text-color, currentColor);
+    --fcu-price-color: var(--fct-card-primary-text-color, currentColor);
+    --fcu-variant-color: var(--fct-card-text-color, currentColor);
+}
+
+/* The thank-you panel keeps its white card where FluentCart sets no card colour. */
+.fcu-widget--post-purchase.fcu-widget--skin-theme {
+    background: var(--fct-card-bg, #ffffff);
+}
+
+/* Glass keeps the merchant's chosen background colour and makes it
+   translucent, rather than hardcoding a white panel they can't change. */
+.fcu-widget--skin-glass {
+    background: var(--fcu-bg, #ffffff);
+    background: color-mix(in srgb, var(--fcu-bg, #ffffff) 52%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 14px 34px -14px rgba(10, 20, 30, 0.45);
+}
+
+.fcu-widget--skin-glass .fcu-product-card {
+    background: color-mix(in srgb, var(--fcu-bg, #ffffff) 42%, transparent);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Degrade to a near-opaque panel where blur is unsupported, so the widget
+   stays readable instead of turning into washed-out text on a photo. */
+@supports not (backdrop-filter: blur(2px)) {
+    .fcu-widget--skin-glass,
+    .fcu-widget--skin-glass .fcu-product-card {
+        background: var(--fcu-bg, #ffffff);
+    }
+}
+
+/* Blur and shadow are decoration; honour a reduced-transparency preference. */
+@media (prefers-reduced-transparency: reduce) {
+    .fcu-widget--skin-glass,
+    .fcu-widget--skin-glass .fcu-product-card {
+        background: var(--fcu-bg, #ffffff);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* ─── Phone ───
+   44px tap targets; 16px text in form controls so iOS does not zoom. */
+@media (max-width: 480px) {
+    .fcu-product-card {
+        padding: var(--fcu-rows-pt, 10px) var(--fcu-rows-pr, 12px) var(--fcu-rows-pb, 10px) var(--fcu-rows-pl, 12px);
+        gap: 10px;
+        min-height: 44px;
+        flex-wrap: wrap;
+    }
+
+    /* The name takes the row beside the checkbox and cover (a 22px box with
+       its 7px of margin, a 48px cover, two 10px gaps), so a quantity field
+       wraps under the price, aligned with the text, instead of squeezing
+       the name to a few words. */
+    .fcu-product-card__info {
+        flex: 1 1 calc(100% - 100px);
+    }
+
+    .fcu-product-card > .fcu-qty-input {
+        margin-inline-start: 97px;
+    }
+
+    .fcu-az-list .fcu-product-card > .fcu-qty-input {
+        margin-inline-start: 93px;
+    }
+
+    .fcu-product-card__name {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .fcu-product-card__img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .fcu-product-check,
+    .fcu-addon-card .fcu-addon-check,
+    .fcu-volume-radio,
+    .fcu-product-card__done,
+    .fcu-addon-card .fcu-product-card__done {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Links in the status line get a taller tap area. */
+    .fcu-widget__status a {
+        display: inline-block;
+        padding: 8px 0;
+    }
+
+    .fcu-variant-select,
+    .fcu-qty-input {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .fcu-variant-select {
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        padding-block: 0;
+        padding-inline: 10px 28px;
+        background-position: right 10px center;
+    }
+
+    [dir="rtl"] .fcu-variant-select {
+        background-position: left 10px center;
+    }
+
+    .fcu-qty-input {
+        width: 56px;
+        padding: 0 4px;
+    }
+
+    .fcu-widget__btn {
+        padding: var(--fcu-btn-pt, 12px) var(--fcu-btn-pr, 20px) var(--fcu-btn-pb, 12px) var(--fcu-btn-pl, 20px);
+    }
+
+    .fcu-widget__btn,
+    .fcu-cs-card__add-btn,
+    .fcu-az-buy,
+    .fcu-pp-decline {
+        min-height: 44px;
+    }
+
+    .fcu-slider__arrow,
+    .fcu-az-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    .fcu-cs-card {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .fcu-cs-card__add-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .fcu-pp-head { flex-direction: column; gap: 8px; }
+
+    .fcu-az-tile { width: 74px; height: 92px; }
+    .fcu-az-img { max-width: 46px; max-height: 68px; }
+    .fcu-az-buy__label { font-size: 15px; }
+    .fcu-az-price { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fcu-widget,
+    .fcu-widget *,
+    .fcu-widget *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
