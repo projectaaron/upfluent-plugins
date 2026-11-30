@@ -48,8 +48,8 @@ class ReviewNotice
         };
 
         return '<div class="fct-cm-app fct-cm-app--notice"><section class="fct-cm-card fct-cm-card--note">'
-            . '<p class="fct-cm-card-title">' . esc_html__('Enjoying Custom Meta Fields?', 'custom-meta-fields-for-fluentcart') . '</p>'
-            . '<p>' . esc_html__('A short review on WordPress.org helps other FluentCart stores find it. It takes a minute.', 'custom-meta-fields-for-fluentcart') . '</p>'
+            . '<p class="fct-cm-card-title">' . esc_html__('Enjoying this free plugin?', 'custom-meta-fields-for-fluentcart') . '</p>'
+            . '<p>' . esc_html__('Custom Meta Fields is free. If it is useful to your store, please leave us a short review on WordPress.org. It helps other FluentCart stores find it and takes about a minute.', 'custom-meta-fields-for-fluentcart') . '</p>'
             . '<p class="fct-cm-card-actions"><a class="fct-cm-btn fct-cm-btn--primary" href="' . esc_url($url('review')) . '" target="_blank" rel="noopener">' . esc_html__('Leave a review', 'custom-meta-fields-for-fluentcart') . '</a> '
             . '<a class="fct-cm-btn fct-cm-btn--ghost" href="' . esc_url($url('dismiss')) . '">' . esc_html__('No thanks', 'custom-meta-fields-for-fluentcart') . '</a></p>'
             . '</section></div>';
