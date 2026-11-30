@@ -9,7 +9,7 @@ Every plugin is free, with all its features. Each one lives in its own folder un
 | Plugin | Version | What it does |
 |---|---|---|
 | [Custom Meta Fields for FluentCart](#custom-meta-fields-for-fluentcart) | 1.1.4 | Custom fields for FluentCart (Fluent Cart) products, shown anywhere with a shortcode, plus GTIN and MPN per variation and a brand for Google. |
-| [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.0 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
+| [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.1 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Recent Posts SmartCodes for FluentCRM](#recent-posts-smartcodes-for-fluentcrm) | 2.0.0 | Insert your latest WordPress blog posts into FluentCRM emails, filtered by category, with one SmartCode. |
 | [Shopify to FluentCart Migrator](#shopify-to-fluentcart-migrator) | 1.0.0 | Move your Shopify products into FluentCart: export the CSV, upload it, review the list, publish. Free. |
 | [Upsell & Cross-Sell for FluentCart](#upsell--cross-sell-for-fluentcart) | 2.0.1 | Upsells, cross-sells and frequently bought together bundles for FluentCart (Fluent Cart), plus volume discounts, add-ons and post-purchase offers. |
@@ -42,7 +42,7 @@ Order Sync for ShipFusion and FluentCart connects your FluentCart store to your 
 
 | | |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Requires | FluentCart (active) |
 | WordPress | 6.7 or later (tested up to 7.1) |
 | PHP | 7.4 or later |
@@ -54,12 +54,10 @@ Order Sync for ShipFusion and FluentCart connects your FluentCart store to your 
 - Changelog and FAQ: [plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt](plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt)
 - Source: [plugins/order-sync-for-shipfusion-and-fluentcart/](plugins/order-sync-for-shipfusion-and-fluentcart/)
 
-What's new in 1.0.0:
+What's new in 1.0.1:
 
-* First release on WordPress.org. Replaces the private "FluentCart ShipFusion" plugin.
-* Tracking is recorded as FluentCart shipments, so customers see it in FluentCart's shipment email and their account.
-* Refunded items are no longer shipped, address changes reach the warehouse, and test-mode orders are never sent.
-* A new ShipFusion screen shows what needs your attention, with Retry and email alerts.
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
+* The readme now states that the plugin is independent of ShipFusion and FluentCart.
 
 ### Recent Posts SmartCodes for FluentCRM
 

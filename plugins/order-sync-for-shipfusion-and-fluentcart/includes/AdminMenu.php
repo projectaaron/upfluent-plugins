@@ -103,6 +103,7 @@ class AdminMenu
     /** The admin app mounts here (assets/admin.js); it explains itself to people who can't change settings. */
     public function render(): void
     {
+        echo UpdatesCard::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UpdatesCard::html()
         echo '<div id="upfluent-sf-app" class="upfluent-sf-app"><noscript>'
             . esc_html__('This screen needs JavaScript.', 'order-sync-for-shipfusion-and-fluentcart')
             . '</noscript></div>';

@@ -4,7 +4,7 @@ Tags: fluentcart, shipfusion, fulfillment, 3pl, shipping
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,10 @@ Order Sync for ShipFusion and FluentCart connects your FluentCart store to your 
 * FluentCart 2.3 or later (FluentCart's shipments arrived in 2.3).
 * A ShipFusion account with an API token (Shipfusion 360, Settings, Integrations, API Credentials).
 * Stock syncing needs FluentCart's Stock Management feature switched on.
+
+= Independent plugin =
+
+This plugin is built by UpFluent and is not affiliated with, endorsed by or supported by ShipFusion or WPManageNinja (the makers of FluentCart). ShipFusion and FluentCart are trademarks of their owners.
 
 == Installation ==
 
@@ -83,6 +87,10 @@ At [upfluent.io/support](https://upfluent.io/support/).
 5. An order shipped by ShipFusion: carrier and tracking number in FluentCart's Shipments panel, and the ShipFusion card.
 
 == Changelog ==
+
+= 1.0.1 =
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
+* The readme now states that the plugin is independent of ShipFusion and FluentCart.
 
 = 1.0.0 =
 * First release on WordPress.org. Replaces the private "FluentCart ShipFusion" plugin.
