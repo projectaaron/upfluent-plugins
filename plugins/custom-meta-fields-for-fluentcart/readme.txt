@@ -4,7 +4,7 @@ Tags: fluentcart, fluent cart, custom fields, gtin, structured data
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,13 +44,13 @@ Values are stored as real WordPress post meta and registered with `register_post
 
 1. Install and activate FluentCart.
 2. In Plugins → Add New, search for "Custom Meta Fields for FluentCart", then install and activate it.
-3. Go to FluentCart → Custom Fields in the WordPress admin menu.
+3. Go to FluentCart → More → Custom Fields (or FluentCart → Custom Fields in the WordPress admin menu).
 4. Add a field, then open any product to fill it in.
 
 == Frequently Asked Questions ==
 
 = How do I add custom fields to FluentCart products? =
-Install this plugin, go to FluentCart → Custom Fields, and add a field with a title, a field ID and a type (text, textarea, number, select, checkbox, URL, email, date, color, media or repeater). The field then appears in a Custom Meta Fields card in the sidebar of every FluentCart product, saved with FluentCart's Update button.
+Install this plugin, go to FluentCart → More → Custom Fields, and add a field with a title, a field ID and a type (text, textarea, number, select, checkbox, URL, email, date, color, media or repeater). The field then appears in a Custom Meta Fields card in the sidebar of every FluentCart product, saved with FluentCart's Update button.
 
 = How do I show a custom field on a FluentCart product page? =
 Use the shortcode `[upfluent_cmf_field key="FIELD_ID"]` in the product description, a page or a widget. Each field shows its ready-to-copy shortcode on the Custom Fields screen. Outside a product, add `product_id="123"`.
@@ -93,6 +93,10 @@ Everything that was in Pro is now in this free plugin, and both use the same dat
 4. Custom field values and the selected variation's GTIN on a FluentCart product page, through shortcodes.
 
 == Changelog ==
+
+= 1.1.5 =
+* Custom Fields is back in FluentCart's own menu, under More. With FluentHub's unified view that is where you find it; it is also under FluentCart in the WordPress admin menu.
+* Custom Meta Fields now appears in FluentCart's Settings → Features & addon → Plugin Addons, shown as Active.
 
 = 1.1.4 =
 * New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.

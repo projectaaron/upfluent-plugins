@@ -5,9 +5,17 @@ namespace UpfluentCmf;
 defined('ABSPATH') || exit;
 
 /**
- * The settings screen. It is reached only from the FluentCart submenu in the
- * WordPress sidebar (owner, 26 Nov 2026): no entry in FluentCart's own More
- * menu and no FluentHub app.
+ * The settings screen and the ways of reaching it, all inside FluentCart
+ * (owner, 30 Nov 2026; no separate FluentHub app):
+ *
+ *   fluent_cart/global_admin_menu_more_items   "Custom Fields" in FluentCart's
+ *        own menu, under More. With FluentHub's unified UI this is the only
+ *        visible entry: FluentHub hides the WordPress submenu and mirrors
+ *        FluentCart's menu instead.
+ *   fluent_cart/module_settings/plugin_addons  a card in FluentCart's
+ *        Settings → Features & addon → Plugin Addons, shown as Active.
+ *   add_submenu_page()                         FluentCart's submenu in the
+ *        WordPress sidebar, when FluentHub does not replace it.
  *
  * The page itself is a plain WordPress screen with a link back into FluentCart.
  * See render() for why FluentCart's own menu is not reproduced on it.
@@ -15,12 +23,15 @@ defined('ABSPATH') || exit;
 class AdminMenu
 {
     const PAGE_SLUG = 'fct-custom-meta';
+    const MENU_KEY  = 'fct_custom_fields';
 
     /** FluentCart's submenu keys in its own order, captured before anything is added. */
     private $fluentCartOrder = [];
 
     public function register(): void
     {
+        add_filter('fluent_cart/global_admin_menu_more_items', [$this, 'addMenuItem'], 10, 2);
+        add_filter('fluent_cart/module_settings/plugin_addons', [$this, 'addAddonCard']);
         add_action('admin_menu', [$this, 'addSubmenuPage'], 99);
         add_action('admin_menu', [$this, 'restoreSubmenuOrder'], PHP_INT_MAX);
     }
@@ -28,6 +39,66 @@ class AdminMenu
     public static function url(): string
     {
         return admin_url('admin.php?page=' . self::PAGE_SLUG);
+    }
+
+    /**
+     * "Custom Fields" in FluentCart's own menu, under More. Item shape matches
+     * AdminHelper::getMenuItems(): label, link, and a permission array checked
+     * with PermissionManager::hasPermission().
+     *
+     * @param array $items
+     * @param array $args  ['base_url' => string]
+     */
+    public function addMenuItem($items, $args = [])
+    {
+        if (!is_array($items)) {
+            return $items;
+        }
+
+        $items[self::MENU_KEY] = [
+            'label'      => __('Custom Fields', 'custom-meta-fields-for-fluentcart'),
+            'link'       => self::url(),
+            'permission' => ['store/settings'],
+        ];
+
+        return $items;
+    }
+
+    /**
+     * A card in Settings → Features & addon → Plugin Addons. Shape matches the
+     * entries FluentCart returns from GET settings/modules/plugin-addons
+     * (docs/fluentcart/api/settings.md); this code only runs while the plugin
+     * is active, so the card shows as Active.
+     *
+     * @param mixed $addons
+     * @return array
+     */
+    public function addAddonCard($addons)
+    {
+        if (!is_array($addons)) {
+            $addons = [];
+        }
+        if (isset($addons['custom-meta-fields-for-fluentcart'])) {
+            return $addons;
+        }
+
+        $file = plugin_basename(UPFLUENT_CMF_FILE);
+        $addons['custom-meta-fields-for-fluentcart'] = [
+            'title'        => __('Custom Meta Fields', 'custom-meta-fields-for-fluentcart'),
+            'description'  => __('Extra product and checkout fields, product identifiers (GTIN, MPN, brand) and Google-ready product data.', 'custom-meta-fields-for-fluentcart'),
+            'logo'         => UPFLUENT_CMF_URL . 'assets/icon.svg',
+            'dark_logo'    => UPFLUENT_CMF_URL . 'assets/icon.svg',
+            'plugin_slug'  => dirname($file),
+            'plugin_file'  => $file,
+            'source_type'  => 'wordpress',
+            'source_link'  => 'https://wordpress.org/plugins/custom-meta-fields-for-fluentcart/',
+            'upcoming'     => false,
+            'repo_link'    => 'https://wordpress.org/plugins/custom-meta-fields-for-fluentcart/',
+            'is_installed' => true,
+            'is_active'    => true,
+        ];
+
+        return $addons;
     }
 
     /** The page, under FluentCart in the WordPress sidebar. */
