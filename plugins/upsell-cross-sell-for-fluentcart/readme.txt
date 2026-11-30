@@ -4,7 +4,7 @@ Tags: fluentcart, fluent cart, upsell, cross-sell, frequently bought together
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ At [upfluent.io/support](https://upfluent.io/support/).
 10. All offers in one list, with impressions, conversions, conversion rate, revenue and each offer's shortcode.
 
 == Changelog ==
+
+= 2.0.1 =
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
 
 = 2.0.0 =
 * New name for the plugin folder and slug: `upsell-cross-sell-for-fluentcart` (it was `fluentcart-upsell`), ready for WordPress.org. Offers, settings and statistics stay as they are.

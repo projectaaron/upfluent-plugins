@@ -371,6 +371,7 @@ class Admin {
      */
     public function render_page() {
         $types = self::offer_type_choices();
+        echo UpdatesCard::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UpdatesCard::html()
         ?>
         <div id="fcu-app" class="wrap fcu-wrap" x-data="upfluentUpsApp()">
 
