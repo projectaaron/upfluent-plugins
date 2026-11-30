@@ -46,30 +46,34 @@ class Ajax
             $this->back('upload_' . (int) $file['error']);
         }
 
+        $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, ['csv', 'txt'], true)) {
+            $this->back('upload_failed', __('Please upload the .csv file Shopify emailed you.', 'shopify-to-fluentcart-migrator'));
+        }
+
         require_once ABSPATH . 'wp-admin/includes/file.php';
 
+        // WordPress' own type test is off: depending on the server it reads a
+        // Shopify export as text/plain, text/html (the Body column) or
+        // application/vnd.ms-excel and turns real exports away. The extension
+        // is checked above, the file is stored as .csv under a random name in
+        // the private folder, and the parser rejects anything that lacks the
+        // Shopify columns.
         add_filter('upload_dir', [Session::class, 'upload_dir_filter']);
         $moved = wp_handle_upload($file, [
             'test_form'                => false,
+            'test_type'                => false,
             'unique_filename_callback' => [Session::class, 'random_filename'],
-            'mimes'                    => [
-                'csv' => 'text/csv',
-                'txt' => 'text/plain',
-            ],
         ]);
         remove_filter('upload_dir', [Session::class, 'upload_dir_filter']);
 
         if (!empty($moved['error'])) {
-            // WordPress often reports CSVs as text/plain or application/vnd.ms-excel; retry without the type check.
-            $moved = $this->move_manually($file);
-            if (is_wp_error($moved)) {
-                $this->back('upload_failed', $moved->get_error_message());
-            }
+            $this->back('upload_failed', (string) $moved['error']);
         }
 
         // The CSV is only needed to parse; nothing reads it afterwards.
         $parsed = Csv_Parser::parse_file($moved['file']);
-        @unlink($moved['file']);
+        wp_delete_file($moved['file']);
         if (is_wp_error($parsed)) {
             $this->back('parse', $parsed->get_error_message());
         }
@@ -83,24 +87,6 @@ class Ajax
             $this->back('parse', $started->get_error_message());
         }
         $this->back();
-    }
-
-    /** @return array|\WP_Error ['file' => path] */
-    private function move_manually(array $file)
-    {
-        $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-        if (!in_array($ext, ['csv', 'txt'], true)) {
-            return new \WP_Error('type', __('Please upload the .csv file Shopify emailed you.', 'shopify-to-fluentcart-migrator'));
-        }
-        if (!is_uploaded_file($file['tmp_name'])) {
-            return new \WP_Error('tmp', __('Upload failed.', 'shopify-to-fluentcart-migrator'));
-        }
-        $dir  = Session::ensure_dir();
-        $dest = $dir . '/export-' . wp_generate_password(12, false) . '.csv';
-        if (!@move_uploaded_file($file['tmp_name'], $dest)) {
-            return new \WP_Error('move', __('The file could not be saved to the uploads folder.', 'shopify-to-fluentcart-migrator'));
-        }
-        return ['file' => $dest];
     }
 
     public function reset(): void

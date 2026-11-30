@@ -11,6 +11,12 @@ defined('ABSPATH') || exit;
  * the whole catalog. The uploaded CSV itself is deleted as soon as it has
  * been parsed. Only counts and per-product results are kept in one
  * non-autoloaded option per user.
+ *
+ * Workaround: the data file is written and read through PHP's own file
+ * handles. WP_Filesystem can only read or write a whole file at once, which
+ * would hold the full catalog in memory a second time on upload and load
+ * all of it again for every one-product import request. Can go when
+ * WP_Filesystem can append to a file and read from an offset.
  */
 class Session
 {
@@ -63,7 +69,7 @@ class Session
 
     public static function random_filename($dir, $name, $ext): string
     {
-        return 'export-' . wp_generate_password(16, false) . ($ext ?: '.csv');
+        return 'export-' . wp_generate_password(16, false) . '.csv';
     }
 
     public static function get(): array
@@ -91,6 +97,7 @@ class Session
         $data  = $dir . '/products-' . $token . '.jsonl';
         $index = $dir . '/products-' . $token . '.idx';
 
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed; see the Workaround note on the class.
         $fh = fopen($data, 'w');
         if (!$fh) {
             return new \WP_Error('not_writable', __('The uploads folder is not writable.', 'shopify-to-fluentcart-migrator'));
@@ -100,15 +107,16 @@ class Session
             $line = wp_json_encode($product);
             if ($line === false) {
                 fclose($fh);
-                @unlink($data);
+                wp_delete_file($data);
                 return new \WP_Error('encode', __('A product contains text that could not be encoded. Re-export the CSV from Shopify without opening it in a spreadsheet.', 'shopify-to-fluentcart-migrator'));
             }
             $offsets[] = ftell($fh);
             fwrite($fh, $line . "\n");
         }
         fclose($fh);
+        // phpcs:enable
         if (file_put_contents($index, wp_json_encode($offsets)) === false) {
-            @unlink($data);
+            wp_delete_file($data);
             return new \WP_Error('not_writable', __('The uploads folder is not writable.', 'shopify-to-fluentcart-migrator'));
         }
 
@@ -128,6 +136,7 @@ class Session
             return [];
         }
         $out = [];
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed; see the Workaround note on the class.
         $fh  = fopen($s['data_file'], 'r');
         if (!$fh) {
             return [];
@@ -139,6 +148,7 @@ class Session
             }
         }
         fclose($fh);
+        // phpcs:enable
         return $out;
     }
 
@@ -153,6 +163,7 @@ class Session
         if (!is_array($offsets) || !isset($offsets[$index])) {
             return null;
         }
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed; see the Workaround note on the class.
         $fh = fopen($s['data_file'], 'r');
         if (!$fh) {
             return null;
@@ -160,6 +171,7 @@ class Session
         fseek($fh, (int) $offsets[$index]);
         $line = fgets($fh);
         fclose($fh);
+        // phpcs:enable
         $row = $line === false ? null : json_decode($line, true);
         return is_array($row) ? $row : null;
     }
@@ -192,7 +204,7 @@ class Session
         $s = self::get();
         foreach (['data_file', 'index_file', 'csv_file'] as $key) {
             if (!empty($s[$key]) && file_exists($s[$key])) {
-                @unlink($s[$key]);
+                wp_delete_file($s[$key]);
             }
         }
         delete_option(self::option_name());

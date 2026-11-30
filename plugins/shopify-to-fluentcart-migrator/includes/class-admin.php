@@ -155,6 +155,7 @@ class Admin
         $finished = $active && !empty($session['finished']);
         ?>
         <div class="wrap s2fc-app">
+            <?php echo UpdatesCard::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UpdatesCard::html() ?>
             <header class="s2fc-header">
                 <div>
                     <h1><?php esc_html_e('Shopify to FluentCart Migrator', 'shopify-to-fluentcart-migrator'); ?></h1>

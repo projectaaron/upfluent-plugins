@@ -622,7 +622,7 @@ class Importer
         }
         $id = media_handle_sideload(['name' => $name, 'tmp_name' => $tmp], $post_id, $alt);
         if (is_wp_error($id)) {
-            @unlink($tmp);
+            wp_delete_file($tmp);
             return $id;
         }
         $id = (int) $id;

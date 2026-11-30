@@ -77,6 +77,11 @@ class Csv_Parser
             return new WP_Error('unreadable', __('The uploaded file could not be read.', 'shopify-to-fluentcart-migrator'));
         }
 
+        // Workaround: WP_Filesystem can only read a whole file into memory; it
+        // has no row-by-row reader. An export can hold 20,000 rows with
+        // multi-line cells, so it is streamed through PHP's own file handle.
+        // Can go when WP_Filesystem gains a streaming reader.
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fread, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streamed; see the Workaround note above.
         $fh = fopen($path, 'r');
         if (!$fh) {
             return new WP_Error('unreadable', __('The uploaded file could not be opened.', 'shopify-to-fluentcart-migrator'));
@@ -88,15 +93,26 @@ class Csv_Parser
             rewind($fh);
         }
 
+        $parsed = self::parse_rows($fh);
+        fclose($fh);
+        // phpcs:enable
+
+        return $parsed;
+    }
+
+    /**
+     * @param resource $fh Open handle, positioned at the header row.
+     * @return array|WP_Error ['products' => [...], 'summary' => [...]]
+     */
+    private static function parse_rows($fh)
+    {
         $header = fgetcsv($fh, 0, ',', '"', '');
         if (!$header || !is_array($header)) {
-            fclose($fh);
             return new WP_Error('empty', __('The file is empty.', 'shopify-to-fluentcart-migrator'));
         }
 
         $map = self::map_columns($header);
         if (!isset($map['handle'], $map['title'])) {
-            fclose($fh);
             return new WP_Error('not_shopify', __('This does not look like a Shopify product export: the "Handle" and "Title" columns are missing. In Shopify go to Products → Export and choose "CSV for Excel, Numbers, or other spreadsheet programs".', 'shopify-to-fluentcart-migrator'));
         }
 
@@ -110,7 +126,6 @@ class Csv_Parser
         while (($row = fgetcsv($fh, 0, ',', '"', '')) !== false) {
             $rows++;
             if ($rows > self::MAX_ROWS) {
-                fclose($fh);
                 return new WP_Error('too_large', sprintf(
                     /* translators: %d: row limit */
                     __('This export has more than %d rows. Please split it into smaller exports (Shopify lets you export a filtered selection).', 'shopify-to-fluentcart-migrator'),
@@ -174,7 +189,6 @@ class Csv_Parser
             }
             unset($p);
         }
-        fclose($fh);
 
         if (!$products) {
             return new WP_Error('no_products', __('No products were found in this file.', 'shopify-to-fluentcart-migrator'));

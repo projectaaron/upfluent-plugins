@@ -3,7 +3,7 @@
  * Plugin Name: Shopify to FluentCart Migrator
  * Plugin URI:  https://upfluent.io/shopify-migrator/
  * Description: Move your Shopify products into FluentCart in three steps: export the CSV from Shopify, upload it here, review the list and publish. Free.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      upfluent.io
  * Author URI:  https://upfluent.io/
  * Requires at least: 5.9
@@ -21,13 +21,13 @@ if (defined('S2FC_VERSION')) {
     return; // Another copy is already loaded.
 }
 
-define('S2FC_VERSION', '1.0.0');
+define('S2FC_VERSION', '1.0.1');
 define('S2FC_FILE', __FILE__);
 define('S2FC_DIR', plugin_dir_path(__FILE__));
 define('S2FC_URL', plugin_dir_url(__FILE__));
 define('S2FC_PAGE', 's2fc-migrator');
 
-foreach (['Helpers', 'Session', 'Csv_Parser', 'Gtin', 'Importer', 'Promos', 'Ajax', 'Admin'] as $s2fc_class) {
+foreach (['Helpers', 'Session', 'Csv_Parser', 'Gtin', 'Importer', 'Promos', 'Ajax', 'Admin', 'UpdatesCard'] as $s2fc_class) {
     require_once S2FC_DIR . 'includes/class-' . strtolower(str_replace('_', '-', $s2fc_class)) . '.php';
 }
 unset($s2fc_class);
@@ -37,6 +37,7 @@ add_action('plugins_loaded', function () {
 
     if (is_admin()) {
         (new \S2FC\Admin())->register();
+        \S2FC\UpdatesCard::register(S2FC_PAGE);
         (new \S2FC\Ajax())->register();
     }
 });

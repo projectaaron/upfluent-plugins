@@ -22,12 +22,11 @@ function s2fc_uninstall_site() {
     $upload = wp_upload_dir();
     $dir    = trailingslashit($upload['basedir']) . 's2fc-migrator';
     if (is_dir($dir)) {
-        foreach ((array) scandir($dir) as $entry) {
-            if ($entry !== '.' && $entry !== '..' && is_file($dir . '/' . $entry)) {
-                @unlink($dir . '/' . $entry);
-            }
-        }
-        @rmdir($dir);
+        // PHP itself writes the uploads folder, so the direct driver is the
+        // right one whatever FS_METHOD is set to.
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+        (new WP_Filesystem_Direct(null))->delete($dir, true);
     }
 }
 

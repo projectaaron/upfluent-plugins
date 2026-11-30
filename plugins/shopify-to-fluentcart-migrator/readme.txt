@@ -4,7 +4,7 @@ Tags: fluentcart, shopify, migration, import, products
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,11 @@ Run the migration as the WordPress account you intend to keep. WordPress attribu
 Your host limits upload size. Ask them to raise `upload_max_filesize`, or export a filtered selection from Shopify in a few batches.
 
 == Changelog ==
+
+= 1.0.1 =
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
+* Passes the WordPress.org Plugin Check with no errors (safer file handling during imports).
+* Clearer wording in the links to other UpFluent plugins.
 
 = 1.0.0 =
 * First release. Tested with FluentCart 1.6.6 and 1.7.0 on WordPress 7.1.
