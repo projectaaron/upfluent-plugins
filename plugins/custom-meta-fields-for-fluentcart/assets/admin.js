@@ -221,13 +221,18 @@
         const container = document.getElementById('fct-custom-meta-app');
         if (!container) return;
 
-        const backLink = `<a class="fct-cm-btn fct-cm-btn--ghost" href="${esc(cfg.adminUrl || '')}admin.php?page=fluent-cart#/">&larr; ${esc(t('backToFluentCart', 'Back to FluentCart'))}</a>`;
+        // Inside the FluentHub shell the sidebar is the way back; the
+        // "Back to FluentCart" link only makes sense on the bare WP page.
+        const inHub = !!cfg.inHub || !!document.querySelector('.fluent_uui');
+        const backLink = inHub
+            ? ''
+            : `<a class="fct-cm-btn fct-cm-btn--ghost" href="${esc(cfg.adminUrl || '')}admin.php?page=fluent-cart#/">&larr; ${esc(t('backToFluentCart', 'Back to FluentCart'))}</a>`;
 
         // admin-pro.js adds the checkout field builder.
         const hasCheckout = !!(PRO && PRO.contexts && PRO.contexts.checkout);
 
         container.innerHTML = `
-            <div class="fct-cm-app">
+            <div class="fct-cm-app${inHub ? ' fct-cm-app--hub' : ''}">
                 <header class="fct-cm-header">
                     <div class="fct-cm-header-main">
                         <h1 class="fct-cm-title">Custom Fields</h1>
@@ -1271,8 +1276,41 @@
 
     // ─── Init ───
 
+    /**
+     * Workaround: FluentHub marks a sidebar link active only for its own apps,
+     * so inside the FluentHub shell our page (reached from Commerce → More →
+     * Custom Fields) would leave the menu collapsed. Mark our link active and
+     * open its item and Commerce section, as a click on it would. Same as
+     * Upsell's syncFluentHubSidebar() (FluentHub 2.2.1 sidebar markup).
+     */
+    function syncFluentHubSidebar() {
+        // The sidebar only: .fui-mobile-nav comes first in the DOM and is hidden on desktop.
+        var sidebar = document.getElementById('fui-sidebar');
+        if (!sidebar) {
+            return;
+        }
+        var link = sidebar.querySelector('a[href*="page=fct-custom-meta"]');
+        if (!link) {
+            return;
+        }
+        link.classList.add('active');
+        var item = link.closest('.fui-item--has-sub');
+        if (item) {
+            item.classList.add('is-open');
+        }
+        var section = link.closest('.fui-product-section');
+        if (section) {
+            section.classList.add('is-open');
+            var header = section.querySelector('.fui-product-header');
+            if (header) {
+                header.setAttribute('aria-expanded', 'true');
+            }
+        }
+    }
+
     function boot() {
         if (cfg.context === 'settings') {
+            syncFluentHubSidebar();
             initDefinitionsApp();
             return;
         }

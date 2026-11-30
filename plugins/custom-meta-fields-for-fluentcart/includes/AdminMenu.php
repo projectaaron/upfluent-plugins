@@ -6,7 +6,8 @@ defined('ABSPATH') || exit;
 
 /**
  * The settings screen and the ways of reaching it, all inside FluentCart
- * (owner, 30 Nov 2026; no separate FluentHub app):
+ * (owner, 30 Nov 2026). With FluentHub's unified UI the page itself opens
+ * inside the FluentHub shell (FluentHub.php) without being a separate app:
  *
  *   fluent_cart/global_admin_menu_more_items   "Custom Fields" in FluentCart's
  *        own menu, under More. With FluentHub's unified UI this is the only
@@ -101,6 +102,36 @@ class AdminMenu
         return $addons;
     }
 
+    /**
+     * FluentCart's own top bar (Dashboard, Orders, Products, More …) above our
+     * screen, the way FluentCart shows it on its classic screens such as
+     * Brands and Categories (FluentProducts::customizeTaxonomyScreen(),
+     * FluentCart 2.3.3; same as Upsell & Cross-Sell). FluentCart loads these
+     * files only on its own pages, so we load them here. FluentCart's
+     * renderAdminMenu() honours its `fluent_cart/show_admin_top_bar` filter.
+     * `Vite` is FluentCart's asset helper, not a documented API: without it the
+     * screen simply has no bar.
+     */
+    public static function enqueueFluentCartChrome(): void
+    {
+        if (!class_exists('\\FluentCart\\App\\Vite') || !defined('FLUENTCART_VERSION')) {
+            return;
+        }
+        \FluentCart\App\Vite::enqueueStyle('fluent_cart_admin_app_css', 'styles/tailwind/style.css');
+        \FluentCart\App\Vite::enqueueScript('fluent_cart_admin_global_js', 'admin/global.js');
+        // The bar's light/dark button and the stored mode (MenuHandler::enqueueDarkModeToggleForTaxonomy()).
+        \FluentCart\App\Vite::enqueueScript('fluent_cart_dark_mode_toggle', 'admin/dark-mode-toggle.js', [], FLUENTCART_VERSION, true);
+        add_action('in_admin_header', [self::class, 'renderFluentCartMenu']);
+    }
+
+    /** FluentCart's top bar, printed the way its classic screens print it. */
+    public static function renderFluentCartMenu(): void
+    {
+        echo '<div style="margin-inline-start: -20px;" class="fc_taxonomy_menu" id="fct_admin_menu_holder">';
+        do_action('fluent_cart/admin_menu'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- FluentCart's own action that prints its top bar.
+        echo '</div>';
+    }
+
     /** The page, under FluentCart in the WordPress sidebar. */
     public function addSubmenuPage(): void
     {
@@ -146,11 +177,9 @@ class AdminMenu
     }
 
     /**
-     * A plain WordPress admin screen. FluentCart's own menu is deliberately not
-     * rendered here: AdminHelper::pushGlobalAdminAssets() enqueues
-     * assets/admin/global_admin.css, which FluentCart 1.6.3 does not ship, so
-     * the markup arrives unstyled and its inline SVGs render full size. The way
-     * back is a link in the page header instead.
+     * The settings screen. FluentCart's top bar is printed above it by
+     * renderFluentCartMenu() (in_admin_header), with FluentCart's own admin
+     * stylesheet loaded by enqueueFluentCartChrome().
      */
     public function render(): void
     {
@@ -164,7 +193,7 @@ class AdminMenu
         echo UpdatesCard::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UpdatesCard::html()
         echo ReviewNotice::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ReviewNotice::html()
         echo '<div id="fct-custom-meta-app"></div>';
-        echo '<div class="fct-cm-app fct-cm-app--legal"><p class="fct-cm-legal">'
+        echo '<div class="fct-cm-app fct-cm-app--legal' . (FluentHub::isPortalRequest() ? ' fct-cm-app--hub' : '') . '"><p class="fct-cm-legal">'
             . esc_html__('Custom Meta Fields for FluentCart is free and open source software, licensed under the GPL v2 or later. It is provided as is, without warranty of any kind.', 'custom-meta-fields-for-fluentcart')
             . '</p></div>';
     }

@@ -47,7 +47,7 @@ class ReviewNotice
             return wp_nonce_url(admin_url('admin-post.php?action=' . self::ACTION . '&go=' . $go), self::ACTION);
         };
 
-        return '<div class="fct-cm-app fct-cm-app--notice"><section class="fct-cm-card fct-cm-card--note">'
+        return '<div class="fct-cm-app fct-cm-app--notice' . (FluentHub::isPortalRequest() ? ' fct-cm-app--hub' : '') . '"><section class="fct-cm-card fct-cm-card--note">'
             . '<p class="fct-cm-card-title">' . esc_html__('Enjoying this free plugin?', 'custom-meta-fields-for-fluentcart') . '</p>'
             . '<p>' . esc_html__('Custom Meta Fields is free. If it is useful to your store, please leave us a short review on WordPress.org. It helps other FluentCart stores find it and takes about a minute.', 'custom-meta-fields-for-fluentcart') . '</p>'
             . '<p class="fct-cm-card-actions"><a class="fct-cm-btn fct-cm-btn--primary" href="' . esc_url($url('review')) . '" target="_blank" rel="noopener">' . esc_html__('Leave a review', 'custom-meta-fields-for-fluentcart') . '</a> '

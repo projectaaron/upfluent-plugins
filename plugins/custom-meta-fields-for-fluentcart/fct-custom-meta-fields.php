@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Meta Fields for FluentCart
  * Description: Unlimited custom product and checkout fields for FluentCart, shown with shortcodes and Elementor widgets and emitted as Product JSON-LD, plus GTIN and MPN per variation and a brand per product.
- * Version:           1.1.6
+ * Version:           1.1.7
  * Author: upfluent.io
  * Author URI: https://upfluent.io/fluentcart-custom-meta-fields/
  * Requires at least: 5.9
@@ -48,13 +48,14 @@ if (defined('UPFLUENT_CMF_FILE')) {
     return;
 }
 
-define('UPFLUENT_CMF_VERSION', '1.1.6');
+define('UPFLUENT_CMF_VERSION', '1.1.7');
 define('UPFLUENT_CMF_FILE', __FILE__);
 define('UPFLUENT_CMF_DIR', plugin_dir_path(__FILE__));
 define('UPFLUENT_CMF_URL', plugin_dir_url(__FILE__));
 
 require_once UPFLUENT_CMF_DIR . 'includes/Permissions.php';
 require_once UPFLUENT_CMF_DIR . 'includes/AdminMenu.php';
+require_once UPFLUENT_CMF_DIR . 'includes/FluentHub.php';
 require_once UPFLUENT_CMF_DIR . 'includes/UpdatesCard.php';
 require_once UPFLUENT_CMF_DIR . 'includes/Uninstaller.php';
 require_once UPFLUENT_CMF_DIR . 'includes/FieldsService.php';
@@ -109,6 +110,15 @@ add_filter('plugin_row_meta', function ($links, $file) {
     }
     return $links;
 }, 10, 2);
+
+/**
+ * FluentHub: keeps the settings page inside the FluentHub shell. Hooked straight
+ * from plugins_loaded, not from fluentcart_loaded: FluentHub applies its apps
+ * filter at init (10) and silently skips anything registered later.
+ */
+add_action('plugins_loaded', function () {
+    (new \UpfluentCmf\FluentHub())->register();
+}, 5);
 
 /**
  * Everything below needs FluentCart. fluentcart_loaded fires on plugins_loaded
@@ -186,6 +196,10 @@ add_action('admin_enqueue_scripts', function () {
         return;
     }
 
+    if ($is_plugin_page) {
+        \UpfluentCmf\AdminMenu::enqueueFluentCartChrome();
+    }
+
     // admin-pro.js (Media, Repeater, Checkout tab) must run before admin.js.
     $admin_deps = wp_script_is('fct-custom-meta-admin-pro', 'registered') ? ['fct-custom-meta-admin-pro'] : [];
 
@@ -209,6 +223,7 @@ add_action('admin_enqueue_scripts', function () {
         'nonce'       => wp_create_nonce('wp_rest'),
         'adminUrl'    => admin_url(),
         'context'     => $is_plugin_page ? 'settings' : 'fluentcart',
+        'inHub'       => $is_plugin_page && \UpfluentCmf\FluentHub::unifiedUiEnabled(),
         'isAdmin'     => current_user_can('manage_options'),
         'canEdit'     => \UpfluentCmf\Permissions::canEditProduct(),
         'editorWidget' => \UpfluentCmf\EditorWidget::available(),
