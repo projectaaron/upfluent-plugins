@@ -4,7 +4,7 @@ Tags: fluentcart, fluent cart, custom fields, gtin, structured data
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ Everything that was in Pro is now in this free plugin, and both use the same dat
 4. Custom field values and the selected variation's GTIN on a FluentCart product page, through shortcodes.
 
 == Changelog ==
+
+= 1.1.4 =
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
 
 = 1.1.3 =
 * The Custom Fields settings page now has one menu entry: FluentCart → Custom Fields in the WordPress admin menu. It no longer appears in FluentCart's More menu or as a separate app in the FluentHub portal.

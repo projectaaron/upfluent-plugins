@@ -8,7 +8,7 @@ Every plugin is free, with all its features. Each one lives in its own folder un
 
 | Plugin | Version | What it does |
 |---|---|---|
-| [Custom Meta Fields for FluentCart](#custom-meta-fields-for-fluentcart) | 1.1.3 | Custom fields for FluentCart (Fluent Cart) products, shown anywhere with a shortcode, plus GTIN and MPN per variation and a brand for Google. |
+| [Custom Meta Fields for FluentCart](#custom-meta-fields-for-fluentcart) | 1.1.4 | Custom fields for FluentCart (Fluent Cart) products, shown anywhere with a shortcode, plus GTIN and MPN per variation and a brand for Google. |
 | [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.0 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Recent Posts SmartCodes for FluentCRM](#recent-posts-smartcodes-for-fluentcrm) | 2.0.0 | Insert your latest WordPress blog posts into FluentCRM emails, filtered by category, with one SmartCode. |
 | [Shopify to FluentCart Migrator](#shopify-to-fluentcart-migrator) | 1.0.0 | Move your Shopify products into FluentCart: export the CSV, upload it, review the list, publish. Free. |
@@ -20,7 +20,7 @@ Custom Meta Fields for FluentCart adds custom product fields to FluentCart (also
 
 | | |
 |---|---|
-| Version | 1.1.3 |
+| Version | 1.1.4 |
 | Requires | FluentCart (active) |
 | WordPress | 5.9 or later (tested up to 7.2) |
 | PHP | 7.4 or later |
@@ -32,9 +32,9 @@ Custom Meta Fields for FluentCart adds custom product fields to FluentCart (also
 - Changelog and FAQ: [plugins/custom-meta-fields-for-fluentcart/readme.txt](plugins/custom-meta-fields-for-fluentcart/readme.txt)
 - Source: [plugins/custom-meta-fields-for-fluentcart/](plugins/custom-meta-fields-for-fluentcart/)
 
-What's new in 1.1.3:
+What's new in 1.1.4:
 
-* The Custom Fields settings page now has one menu entry: FluentCart → Custom Fields in the WordPress admin menu. It no longer appears in FluentCart's More menu or as a separate app in the FluentHub portal.
+* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
 
 ### Order Sync for ShipFusion and FluentCart
 

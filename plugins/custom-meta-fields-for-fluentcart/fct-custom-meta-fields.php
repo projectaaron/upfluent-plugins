@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Meta Fields for FluentCart
  * Description: Unlimited custom product and checkout fields for FluentCart, shown with shortcodes and Elementor widgets and emitted as Product JSON-LD, plus GTIN and MPN per variation and a brand per product.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Author: upfluent.io
  * Author URI: https://upfluent.io/fluentcart-custom-meta-fields/
  * Requires at least: 5.9
@@ -48,13 +48,14 @@ if (defined('UPFLUENT_CMF_FILE')) {
     return;
 }
 
-define('UPFLUENT_CMF_VERSION', '1.1.3');
+define('UPFLUENT_CMF_VERSION', '1.1.4');
 define('UPFLUENT_CMF_FILE', __FILE__);
 define('UPFLUENT_CMF_DIR', plugin_dir_path(__FILE__));
 define('UPFLUENT_CMF_URL', plugin_dir_url(__FILE__));
 
 require_once UPFLUENT_CMF_DIR . 'includes/Permissions.php';
 require_once UPFLUENT_CMF_DIR . 'includes/AdminMenu.php';
+require_once UPFLUENT_CMF_DIR . 'includes/UpdatesCard.php';
 require_once UPFLUENT_CMF_DIR . 'includes/Uninstaller.php';
 require_once UPFLUENT_CMF_DIR . 'includes/FieldsService.php';
 require_once UPFLUENT_CMF_DIR . 'includes/ProductValuesService.php';
@@ -117,6 +118,7 @@ add_filter('plugin_row_meta', function ($links, $file) {
 add_action('fluentcart_loaded', function () {
     // Settings screen, in FluentCart's own sidebar and the WordPress one.
     (new \UpfluentCmf\AdminMenu())->register();
+    \UpfluentCmf\UpdatesCard::register(\UpfluentCmf\AdminMenu::PAGE_SLUG);
 
     // register_post_meta() for every field on fluent-products + one-time migration.
     (new \UpfluentCmf\PostMetaRegistrar())->register();

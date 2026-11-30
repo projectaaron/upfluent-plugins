@@ -90,6 +90,7 @@ class AdminMenu
             return;
         }
 
+        echo UpdatesCard::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UpdatesCard::html()
         echo ReviewNotice::html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in ReviewNotice::html()
         echo '<div id="fct-custom-meta-app"></div>';
         echo '<div class="fct-cm-app fct-cm-app--legal"><p class="fct-cm-legal">'
