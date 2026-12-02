@@ -9,7 +9,6 @@ Every plugin is free, with all its features. Each one lives in its own folder un
 | Plugin | Version | What it does |
 |---|---|---|
 | [Custom Meta Fields for FluentCart](#custom-meta-fields-for-fluentcart) | 1.1.7 | Custom fields for FluentCart (Fluent Cart) products, shown anywhere with a shortcode, plus GTIN and MPN per variation and a brand for Google. |
-| [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.1 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Recent Posts SmartCodes for FluentCRM](#recent-posts-smartcodes-for-fluentcrm) | 2.0.0 | Insert your latest WordPress blog posts into FluentCRM emails, filtered by category, with one SmartCode. |
 | [Shopify to FluentCart Migrator](#shopify-to-fluentcart-migrator) | 1.0.1 | Move your Shopify products into FluentCart: export the CSV, upload it, review the list, publish. Free. |
 | [UpFluent 3PL Connector for ShipFusion and FluentCart](#upfluent-3pl-connector-for-shipfusion-and-fluentcart) | 1.1.0 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
@@ -38,29 +37,6 @@ What's new in 1.1.7:
 * With FluentHub's unified view on, the Custom Fields screen opens inside FluentHub again, like the other FluentCart add-ons, instead of the plain WordPress admin.
 * Inside FluentHub, Custom Fields is highlighted in the Commerce menu while you are on it.
 * FluentCart's top menu bar (Dashboard, Orders, Products and more) now shows above the Custom Fields screen, as on FluentCart's own screens.
-
-### Order Sync for ShipFusion and FluentCart
-
-Order Sync for ShipFusion and FluentCart connects your FluentCart store to your ShipFusion fulfillment warehouse. Paid orders go to the warehouse on their own. When the warehouse ships, the tracking number appears on the order as a FluentCart shipment, and the customer gets FluentCart's shipment email with the tracking link. Stock levels from the warehouse are copied into your products.
-
-| | |
-|---|---|
-| Version | 1.0.1 |
-| Requires | FluentCart (active) |
-| WordPress | 6.7 or later (tested up to 7.1) |
-| PHP | 7.4 or later |
-| License | GPLv2 or later |
-
-- Download: [Releases](../../releases?q=order-sync-for-shipfusion-and-fluentcart&expanded=true) (zip `order-sync-for-shipfusion-and-fluentcart.zip`)
-- Product page: <https://upfluent.io/order-sync-for-shipfusion-and-fluentcart/>
-- Documentation: [plugins/order-sync-for-shipfusion-and-fluentcart/README.md](plugins/order-sync-for-shipfusion-and-fluentcart/README.md)
-- Changelog and FAQ: [plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt](plugins/order-sync-for-shipfusion-and-fluentcart/readme.txt)
-- Source: [plugins/order-sync-for-shipfusion-and-fluentcart/](plugins/order-sync-for-shipfusion-and-fluentcart/)
-
-What's new in 1.0.1:
-
-* New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
-* The readme now states that the plugin is independent of ShipFusion and FluentCart.
 
 ### Recent Posts SmartCodes for FluentCRM
 
