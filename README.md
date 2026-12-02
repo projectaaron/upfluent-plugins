@@ -12,6 +12,7 @@ Every plugin is free, with all its features. Each one lives in its own folder un
 | [Order Sync for ShipFusion and FluentCart](#order-sync-for-shipfusion-and-fluentcart) | 1.0.1 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Recent Posts SmartCodes for FluentCRM](#recent-posts-smartcodes-for-fluentcrm) | 2.0.0 | Insert your latest WordPress blog posts into FluentCRM emails, filtered by category, with one SmartCode. |
 | [Shopify to FluentCart Migrator](#shopify-to-fluentcart-migrator) | 1.0.1 | Move your Shopify products into FluentCart: export the CSV, upload it, review the list, publish. Free. |
+| [UpFluent 3PL Connector for ShipFusion and FluentCart](#upfluent-3pl-connector-for-shipfusion-and-fluentcart) | 1.1.0 | Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically. |
 | [Upsell & Cross-Sell for FluentCart](#upsell--cross-sell-for-fluentcart) | 2.0.1 | Upsells, cross-sells and frequently bought together bundles for FluentCart (Fluent Cart), plus volume discounts, add-ons and post-purchase offers. |
 
 ### Custom Meta Fields for FluentCart
@@ -105,6 +106,35 @@ What's new in 1.0.1:
 * New "Get updates" card at the top of the plugin's screen: a link to sign up on upfluent.io for an email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
 * Passes the WordPress.org Plugin Check with no errors (safer file handling during imports).
 * Clearer wording in the links to other UpFluent plugins.
+
+### UpFluent 3PL Connector for ShipFusion and FluentCart
+
+UpFluent 3PL Connector for ShipFusion and FluentCart connects your FluentCart store to your ShipFusion fulfillment warehouse. Paid orders go to the warehouse on their own. When the warehouse ships, the tracking number appears on the order as a FluentCart shipment, and the customer gets FluentCart's shipment email with the tracking link. Stock levels from the warehouse are copied into your products.
+
+| | |
+|---|---|
+| Version | 1.1.0 |
+| Requires | FluentCart (active) |
+| WordPress | 6.7 or later (tested up to 7.1) |
+| PHP | 7.4 or later |
+| License | GPLv2 or later |
+
+- Download: [Releases](../../releases?q=upfluent-3pl-connector-for-shipfusion-and-fluentcart&expanded=true) (zip `upfluent-3pl-connector-for-shipfusion-and-fluentcart.zip`)
+- Product page: <https://upfluent.io/order-sync-for-shipfusion-and-fluentcart/>
+- Documentation: [plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/README.md](plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/README.md)
+- Changelog and FAQ: [plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/readme.txt](plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/readme.txt)
+- Source: [plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/](plugins/upfluent-3pl-connector-for-shipfusion-and-fluentcart/)
+
+What's new in 1.1.0:
+
+* Bundles made in FluentCart go to ShipFusion as the items inside them, so nothing needs setting up in ShipFusion; a bundle whose SKU ShipFusion has as a product (a kit) still goes as that SKU.
+* Only the products ShipFusion stocks are sent: a "ShipFusion" shipping class is created and kept matching your ShipFusion inventory. Other products are never sent, tracked or stock-synced; a bundle's stocked parts still go.
+* A "How it works" guide on the ShipFusion screen.
+* With FluentCart Pro's Advanced Inventory on, stock changes from ShipFusion are written to its stock adjustment history.
+* Works with the free FluentCart; FluentCart Pro is not needed.
+* The ShipFusion screen has FluentCart's top bar and look, follows FluentCart's light and dark mode, and is listed under FluentCart's Plugin Addons.
+* New name: UpFluent 3PL Connector for ShipFusion and FluentCart (was Order Sync for ShipFusion and FluentCart). If you had the old copy, deactivate it, activate this one, and remove the old folder without using Delete, which would remove your settings.
+* The "Get updates" card was removed.
 
 ### Upsell & Cross-Sell for FluentCart
 
