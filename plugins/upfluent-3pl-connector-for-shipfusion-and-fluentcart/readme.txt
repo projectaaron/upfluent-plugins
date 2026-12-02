@@ -4,7 +4,7 @@ Tags: fluentcart, shipfusion, fulfillment, 3pl, shipping
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,9 @@ At [upfluent.io/support](https://upfluent.io/support/).
 5. An order shipped by ShipFusion: carrier and tracking number in FluentCart's Shipments panel, and the ShipFusion card.
 
 == Changelog ==
+
+= 1.1.1 =
+* A "Get updates" card at the top of the ShipFusion screen: a link to sign up on upfluent.io for one short email when a new UpFluent plugin or a big update ships. The plugin sends nothing itself; only administrators see the card.
 
 = 1.1.0 =
 * Bundles made in FluentCart go to ShipFusion as the items inside them, so nothing needs setting up in ShipFusion; a bundle whose SKU ShipFusion has as a product (a kit) still goes as that SKU.

@@ -3,7 +3,7 @@
  * Plugin Name: UpFluent 3PL Connector for ShipFusion and FluentCart
  * Plugin URI: https://upfluent.io/order-sync-for-shipfusion-and-fluentcart/
  * Description: Send paid FluentCart orders to your ShipFusion warehouse and get tracking and stock back automatically.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: upfluent.io
  * Author URI: https://upfluent.io/
  * Requires at least: 6.7
@@ -57,7 +57,7 @@ if (defined('UPFLUENT_SF_VERSION')) {
     return;
 }
 
-define('UPFLUENT_SF_VERSION', '1.1.0');
+define('UPFLUENT_SF_VERSION', '1.1.1');
 define('UPFLUENT_SF_FILE', __FILE__);
 define('UPFLUENT_SF_DIR', plugin_dir_path(__FILE__));
 define('UPFLUENT_SF_URL', plugin_dir_url(__FILE__));
@@ -82,6 +82,7 @@ require_once UPFLUENT_SF_DIR . 'includes/Alerts.php';
 require_once UPFLUENT_SF_DIR . 'includes/RestController.php';
 require_once UPFLUENT_SF_DIR . 'includes/OrderWidget.php';
 require_once UPFLUENT_SF_DIR . 'includes/AdminMenu.php';
+require_once UPFLUENT_SF_DIR . 'includes/UpdatesCard.php';
 require_once UPFLUENT_SF_DIR . 'includes/FluentHub.php';
 require_once UPFLUENT_SF_DIR . 'includes/Installer.php';
 require_once UPFLUENT_SF_DIR . 'includes/Uninstaller.php';
@@ -120,6 +121,7 @@ add_filter('cron_schedules', ['\\UpfluentSf\\Cron', 'intervals']);
 add_action('fluentcart_loaded', function () {
     \UpfluentSf\ProductClass::ensure();
     (new \UpfluentSf\AdminMenu())->register();
+    \UpfluentSf\UpdatesCard::register(\UpfluentSf\AdminMenu::PAGE_SLUG);
     (new \UpfluentSf\OrderEvents())->register();
     (new \UpfluentSf\Cron())->register();
     (new \UpfluentSf\Alerts())->register();
